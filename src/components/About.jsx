@@ -1,0 +1,226 @@
+import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { Button } from './ui/Button';
+import { Download, ArrowRight, Code2, Sparkles, Zap } from 'lucide-react';
+import { Tilt } from 'react-tilt';
+
+const codeText = `const elpi = {
+  name: "Elpi Manafi",
+  role: "Principal Software Engineer",
+  specialties: [
+    "Frontend Architecture",
+    "AI/ML Integration",
+    "RAG Systems"
+  ],
+  currentFocus: "Building intelligent, scalable web applications",
+  location: "San Jose, CA",
+  contact: {
+    email: "elpi.manafi@gmail.com",
+    linkedin: "linkedin.com/in/elpimanafi",
+    github: "github.com/emanafi"
+  }
+}`;
+
+const stats = [
+  { label: 'Years Experience', value: '6+', icon: Code2, color: 'text-editor-accent' },
+  { label: 'Major Projects', value: '20+', icon: Sparkles, color: 'text-editor-secondary' },
+  { label: 'Technologies', value: '40+', icon: Zap, color: 'text-editor-success' },
+];
+
+export const About = () => {
+  const [displayedCode, setDisplayedCode] = useState('');
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    if (currentIndex < codeText.length) {
+      const timeout = setTimeout(() => {
+        setDisplayedCode(prev => prev + codeText[currentIndex]);
+        setCurrentIndex(prev => prev + 1);
+      }, 20);
+
+      return () => clearTimeout(timeout);
+    }
+  }, [currentIndex]);
+
+  return (
+    <motion.section
+      className="min-h-screen flex items-center justify-center p-6 lg:p-12 relative"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+    >
+      <div className="max-w-7xl w-full z-10">
+        {/* Main Content Grid */}
+        <div className="grid lg:grid-cols-2 gap-8 xl:gap-12 items-start mb-12">
+          {/* Left: Code Block */}
+          <div className="h-[340px] sm:h-[400px] md:h-[480px] w-full">
+            <Tilt options={{ max: 5, scale: 1.02, speed: 300 }}>
+              <motion.div
+                className="relative group w-full h-full"
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.2 }}
+              >
+              {/* Glassmorphism container */}
+              <div className="absolute inset-0 bg-gradient-to-br from-editor-accent/20 via-editor-secondary/10 to-transparent rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500" />
+              
+              <div className="relative bg-editor-surface/80 backdrop-blur-xl rounded-2xl p-4 md:p-6 lg:p-8 border border-editor-accent/20 shadow-2xl overflow-hidden h-[340px] sm:h-[400px] md:h-[480px]">
+                {/* Window controls */}
+                <div className="flex items-center gap-2 mb-6">
+                  <div className="flex gap-2">
+                    <div className="w-3 h-3 rounded-full bg-red-500 hover:brightness-125 transition-all cursor-pointer" />
+                    <div className="w-3 h-3 rounded-full bg-yellow-500 hover:brightness-125 transition-all cursor-pointer" />
+                    <div className="w-3 h-3 rounded-full bg-green-500 hover:brightness-125 transition-all cursor-pointer" />
+                  </div>
+                  <span className="ml-4 font-mono text-xs text-editor-text-secondary truncate">About.tsx</span>
+                  <div className="ml-auto flex items-center gap-2">
+                    <Code2 className="w-4 h-4 text-editor-accent animate-pulse" />
+                  </div>
+                </div>
+
+                {/* Line numbers and code */}
+                <div className="flex gap-2 md:gap-3 lg:gap-4 overflow-x-hidden">
+                  {/* Line numbers - show lines 1-15 */}
+                  <div className="font-mono text-xs md:text-sm text-editor-text-secondary/40 select-none flex-shrink-0 leading-[1.25rem] md:leading-[1.5rem]">
+                    {Array.from({ length: 15 }, (_, i) => (
+                      <div key={i} className="text-right pr-2 h-[1.25rem] md:h-[1.5rem]">
+                        {i + 1}
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Code content */}
+                  <div className="flex-1 min-w-0">
+                    <pre className="font-mono text-xs md:text-sm m-0 p-0 leading-[1.25rem] md:leading-[1.5rem]">
+                      <code className="text-editor-text block whitespace-pre">
+                        {displayedCode}
+                        {currentIndex < codeText.length && (
+                          <motion.span
+                            className="inline-block w-2 h-4 md:h-5 bg-editor-accent ml-1 align-middle"
+                            animate={{ opacity: [1, 0] }}
+                            transition={{ duration: 0.8, repeat: Infinity }}
+                          />
+                        )}
+                      </code>
+                    </pre>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+            </Tilt>
+          </div>
+
+          {/* Right: Introduction */}
+          <motion.div
+            className="space-y-6 sm:space-y-8 min-h-[340px] sm:min-h-[400px] md:min-h-[480px] flex flex-col justify-center"
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.4 }}
+          >
+            <div>
+              <motion.div
+                className="inline-block mb-4"
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ delay: 0.6, type: 'spring' }}
+              >
+                <span className="px-4 py-2 bg-gradient-to-r from-editor-accent/20 to-editor-secondary/20 border border-editor-accent/30 rounded-full text-sm font-mono text-editor-accent">
+                  👋 Available for new opportunities
+                </span>
+              </motion.div>
+
+              <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-7xl font-bold text-editor-text mb-4 sm:mb-6 leading-tight">
+                Hi, I'm{' '}
+                <span className="relative inline-block">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-editor-accent via-editor-secondary to-editor-accent bg-[length:200%_auto] animate-gradient">
+                    Elpi Manafi
+                  </span>
+                  <motion.span
+                    className="absolute -bottom-1 sm:-bottom-2 left-0 right-0 h-0.5 sm:h-1 bg-gradient-to-r from-editor-accent to-editor-secondary rounded-full"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ delay: 0.8, duration: 0.8 }}
+                  />
+                </span>
+              </h1>
+
+              <p className="text-sm sm:text-base md:text-xl lg:text-2xl text-editor-text-secondary leading-relaxed">
+                A <span className="text-editor-accent font-semibold">Principal Software Engineer</span> specializing 
+                in building intelligent, scalable web applications. I design frontend systems, integrate AI/ML 
+                solutions, and collaborate with teams to deliver exceptional user experiences.
+              </p>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap gap-4">
+              <Button
+                variant="primary"
+                onClick={() => {
+                  document.querySelector('[data-section="projects"]')?.click();
+                }}
+                className="flex items-center gap-2 group"
+              >
+                View Projects
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+              <Button
+                variant="outline"
+                href="/Elpi_Resume.pdf"
+                download="Elpi_Manafi_Resume.pdf"
+                className="flex items-center gap-2 group"
+              >
+                <Download className="w-5 h-5 group-hover:translate-y-0.5 transition-transform" />
+                Download Resume
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Stats Section */}
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          initial={{ y: 40, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.8 }}
+        >
+          {stats.map((stat, index) => {
+            const Icon = stat.icon;
+            return (
+              <Tilt key={index} options={{ max: 10, scale: 1.05 }}>
+                <motion.div
+                  className="relative group cursor-pointer"
+                  whileHover={{ y: -5 }}
+                  transition={{ type: 'spring', stiffness: 300 }}
+                >
+                  {/* Glow effect */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-editor-accent/20 to-editor-secondary/20 rounded-xl blur-xl group-hover:blur-2xl transition-all duration-300 opacity-0 group-hover:opacity-100" />
+                  
+                  <div className="relative bg-editor-surface/50 backdrop-blur-sm border border-editor-text-secondary/20 group-hover:border-editor-accent/50 rounded-xl p-6 transition-all duration-300">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className={`p-3 bg-editor-bg rounded-lg ${stat.color}`}>
+                        <Icon className="w-6 h-6" />
+                      </div>
+                      <motion.div
+                        className="text-editor-accent"
+                        animate={{ rotate: [0, 360] }}
+                        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                      >
+                        <Sparkles className="w-4 h-4 opacity-50" />
+                      </motion.div>
+                    </div>
+                    <div className="text-4xl font-bold text-editor-text mb-2 font-mono">
+                      {stat.value}
+                    </div>
+                    <div className="text-editor-text-secondary text-sm">
+                      {stat.label}
+                    </div>
+                  </div>
+                </motion.div>
+              </Tilt>
+            );
+          })}
+        </motion.div>
+      </div>
+    </motion.section>
+  );
+};

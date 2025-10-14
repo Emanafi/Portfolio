@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Transparent background -->
+  <rect width="256" height="256" rx="32" ry="32" fill="none"/>
+  <!-- Laptop icon -->
+  <g fill="none" stroke="#61DAFB" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Screen -->
+    <rect x="56" y="56" width="144" height="104" rx="12" ry="12"/>
+  </g>
+  <!-- Base (filled for better small-size clarity) -->
+  <g>
+    <rect x="40" y="176" width="176" height="24" rx="8" ry="8" fill="#61DAFB"/>
+  </g>
+</svg>

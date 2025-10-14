@@ -21,7 +21,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-editor-bg relative overflow-hidden">
+    <div className="min-h-screen bg-editor-bg relative overflow-x-hidden overflow-y-auto">
       {/* Animated Background */}
       <AnimatedBackground />
 
@@ -29,7 +29,7 @@ function App() {
       <Sidebar activeSection={activeSection} setActiveSection={setActiveSection} />
 
       {/* Main Content Area */}
-      <main className="lg:ml-64 relative z-10 pt-16 lg:pt-0">
+      <main className="lg:ml-64 relative z-10 pt-16 lg:pt-0 overflow-x-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeSection}

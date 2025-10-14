@@ -161,7 +161,7 @@ export const Experience = () => {
                     <div className="flex items-start gap-4 md:gap-6 mb-6 md:mb-8 pb-6 md:pb-8 border-b border-editor-text-secondary/20">
                       <div className="relative group/logo">
                         {/* Logo container */}
-                        <div className="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-editor-bg to-editor-surface rounded-xl flex items-center justify-center overflow-hidden border-2 border-editor-text-secondary/20 group-hover/logo:border-editor-accent/50 transition-all p-3">
+                        <div className="w-16 h-16 md:w-20 md:h-20 bg-white rounded-xl flex items-center justify-center overflow-hidden border-2 border-editor-text-secondary/20 group-hover/logo:border-editor-accent/50 transition-all p-3">
                           {company.logo ? (
                             <img 
                               src={company.logo} 

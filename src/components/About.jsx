@@ -44,16 +44,16 @@ export const About = () => {
 
   return (
     <motion.section
-      className="min-h-screen flex items-center justify-center p-6 lg:p-12 relative"
+      className="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-12 relative overflow-x-hidden about-section"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
-      <div className="max-w-7xl w-full z-10">
+      <div className="w-full max-w-full z-10 overflow-hidden" style={{ maxWidth: '100vw' }}>
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-8 xl:gap-12 items-start mb-12">
+        <div className="grid lg:grid-cols-2 gap-8 xl:gap-12 items-start mb-12 w-full max-w-full overflow-hidden">
           {/* Left: Code Block */}
-          <div className="h-[340px] sm:h-[400px] md:h-[480px] w-full">
+          <div className="min-h-[340px] sm:min-h-[400px] md:min-h-[480px] w-full max-w-full overflow-hidden">
             <Tilt options={{ max: 5, scale: 1.02, speed: 300 }}>
               <motion.div
                 className="relative group w-full h-full"
@@ -64,7 +64,7 @@ export const About = () => {
               {/* Glassmorphism container */}
               <div className="absolute inset-0 bg-gradient-to-br from-editor-accent/20 via-editor-secondary/10 to-transparent rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500" />
               
-              <div className="relative bg-editor-surface/80 backdrop-blur-xl rounded-2xl p-4 md:p-6 lg:p-8 border border-editor-accent/20 shadow-2xl overflow-hidden h-[340px] sm:h-[400px] md:h-[480px]">
+              <div className="relative bg-editor-surface/80 backdrop-blur-xl rounded-2xl p-3 sm:p-4 md:p-6 lg:p-8 border border-editor-accent/20 shadow-2xl overflow-hidden min-h-[340px] sm:min-h-[400px] md:min-h-[480px] w-full max-w-full">
                 {/* Window controls */}
                 <div className="flex items-center gap-2 mb-6">
                   <div className="flex gap-2">
@@ -79,11 +79,11 @@ export const About = () => {
                 </div>
 
                 {/* Line numbers and code */}
-                <div className="flex gap-2 md:gap-3 lg:gap-4 overflow-x-hidden">
+                <div className="flex gap-1 sm:gap-2 md:gap-3 lg:gap-4 w-full max-w-full overflow-x-auto scrollbar-thin">
                   {/* Line numbers - show lines 1-15 */}
-                  <div className="font-mono text-xs md:text-sm text-editor-text-secondary/40 select-none flex-shrink-0 leading-[1.25rem] md:leading-[1.5rem]">
+                  <div className="font-mono text-xs sm:text-xs md:text-sm text-editor-text-secondary/40 select-none flex-shrink-0 leading-[1.1rem] sm:leading-[1.25rem] md:leading-[1.5rem] pr-1 sm:pr-2 sticky left-0 bg-editor-surface/80 backdrop-blur-sm">
                     {Array.from({ length: 15 }, (_, i) => (
-                      <div key={i} className="text-right pr-2 h-[1.25rem] md:h-[1.5rem]">
+                      <div key={i} className="text-right h-[1.1rem] sm:h-[1.25rem] md:h-[1.5rem]">
                         {i + 1}
                       </div>
                     ))}
@@ -91,12 +91,12 @@ export const About = () => {
 
                   {/* Code content */}
                   <div className="flex-1 min-w-0">
-                    <pre className="font-mono text-xs md:text-sm m-0 p-0 leading-[1.25rem] md:leading-[1.5rem]">
+                    <pre className="font-mono text-xs sm:text-xs md:text-sm m-0 p-0 leading-[1.1rem] sm:leading-[1.25rem] md:leading-[1.5rem]">
                       <code className="text-editor-text block whitespace-pre">
                         {displayedCode}
                         {currentIndex < codeText.length && (
                           <motion.span
-                            className="inline-block w-2 h-4 md:h-5 bg-editor-accent ml-1 align-middle"
+                            className="inline-block w-1.5 sm:w-2 h-3 sm:h-4 md:h-5 bg-editor-accent ml-1 align-middle"
                             animate={{ opacity: [1, 0] }}
                             transition={{ duration: 0.8, repeat: Infinity }}
                           />
@@ -112,24 +112,24 @@ export const About = () => {
 
           {/* Right: Introduction */}
           <motion.div
-            className="space-y-6 sm:space-y-8 min-h-[340px] sm:min-h-[400px] md:min-h-[480px] flex flex-col justify-center"
+            className="space-y-6 sm:space-y-8 min-h-[340px] sm:min-h-[400px] md:min-h-[480px] flex flex-col justify-center w-full max-w-full overflow-hidden"
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4 }}
           >
             <div>
               <motion.div
-                className="inline-block mb-4"
+                className="inline-block mb-4 max-w-full"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.6, type: 'spring' }}
               >
-                <span className="px-4 py-2 bg-gradient-to-r from-editor-accent/20 to-editor-secondary/20 border border-editor-accent/30 rounded-full text-sm font-mono text-editor-accent">
+                <span className="px-3 sm:px-4 py-2 bg-gradient-to-r from-editor-accent/20 to-editor-secondary/20 border border-editor-accent/30 rounded-full text-xs sm:text-sm font-mono text-editor-accent break-words overflow-wrap-anywhere">
                   👋 Available for new opportunities
                 </span>
               </motion.div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-7xl font-bold text-editor-text mb-4 sm:mb-6 leading-tight">
+              <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-7xl font-bold text-editor-text mb-4 sm:mb-6 leading-tight break-words overflow-wrap-anywhere">
                 Hi, I'm{' '}
                 <span className="relative inline-block">
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-editor-accent via-editor-secondary to-editor-accent bg-[length:200%_auto] animate-gradient">
@@ -144,7 +144,7 @@ export const About = () => {
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-base md:text-xl lg:text-2xl text-editor-text-secondary leading-relaxed">
+              <p className="text-sm sm:text-base md:text-xl lg:text-2xl text-editor-text-secondary leading-relaxed break-words overflow-wrap-anywhere">
                 A <span className="text-editor-accent font-semibold">Principal Software Engineer</span> specializing 
                 in building intelligent, scalable web applications. I design frontend systems, integrate AI/ML 
                 solutions, and collaborate with teams to deliver exceptional user experiences.
@@ -152,13 +152,13 @@ export const About = () => {
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full">
               <Button
                 variant="primary"
                 onClick={() => {
                   document.querySelector('[data-section="projects"]')?.click();
                 }}
-                className="flex items-center gap-2 group"
+                className="flex items-center justify-center gap-2 group w-full sm:w-auto"
               >
                 View Projects
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -167,7 +167,7 @@ export const About = () => {
                 variant="outline"
                 href="/Elpi_Resume.pdf"
                 download="Elpi_Manafi_Resume.pdf"
-                className="flex items-center gap-2 group"
+                className="flex items-center justify-center gap-2 group w-full sm:w-auto"
               >
                 <Download className="w-5 h-5 group-hover:translate-y-0.5 transition-transform" />
                 Download Resume

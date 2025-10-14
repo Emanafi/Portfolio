@@ -174,9 +174,9 @@ export const Contact = () => {
                     <div className="flex-1 font-mono text-xs sm:text-sm overflow-x-auto">
                       <div className="text-editor-text">
                         <div className="h-[1.25rem] sm:h-[1.5rem] leading-[1.25rem] sm:leading-[1.5rem] flex items-center">
-                          <span className="text-editor-secondary">const</span>{' '}
-                          <span className="text-editor-text">contact</span>{' '}
-                          <span className="text-editor-accent">=</span>{' '}
+                          <span className="text-editor-secondary">const</span>
+                          <span className="text-editor-text">&nbsp;contact</span>
+                          <span className="text-editor-accent">&nbsp;=&nbsp;</span>
                           <span className="text-editor-accent">{'{'}</span>
                         </div>
                         <div className="h-[1.25rem] sm:h-[1.5rem] leading-[1.25rem] sm:leading-[1.5rem] flex items-center">

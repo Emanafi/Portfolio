@@ -1,25 +1,7 @@
 import { motion } from 'framer-motion';
-import { useState, useEffect } from 'react';
 import { Button } from './ui/Button';
 import { Download, ArrowRight, Code2, Sparkles, Zap } from 'lucide-react';
 import { Tilt } from 'react-tilt';
-
-const codeText = `const elpi = {
-  name: "Elpi Manafi",
-  role: "Principal Software Engineer",
-  specialties: [
-    "Frontend Architecture",
-    "AI/ML Integration",
-    "RAG Systems"
-  ],
-  currentFocus: "Building intelligent, scalable web applications",
-  location: "San Jose, CA",
-  contact: {
-    email: "elpi.manafi@gmail.com",
-    linkedin: "linkedin.com/in/elpimanafi",
-    github: "github.com/emanafi"
-  }
-}`;
 
 const stats = [
   { label: 'Years Experience', value: '6+', icon: Code2, color: 'text-editor-accent' },
@@ -28,19 +10,6 @@ const stats = [
 ];
 
 export const About = () => {
-  const [displayedCode, setDisplayedCode] = useState('');
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  useEffect(() => {
-    if (currentIndex < codeText.length) {
-      const timeout = setTimeout(() => {
-        setDisplayedCode(prev => prev + codeText[currentIndex]);
-        setCurrentIndex(prev => prev + 1);
-      }, 20);
-
-      return () => clearTimeout(timeout);
-    }
-  }, [currentIndex]);
 
   return (
     <motion.section
@@ -91,18 +60,70 @@ export const About = () => {
 
                   {/* Code content */}
                   <div className="flex-1 min-w-0">
-                    <pre className="font-mono text-xs sm:text-xs md:text-sm m-0 p-0 leading-[1.1rem] sm:leading-[1.25rem] md:leading-[1.5rem]">
-                      <code className="text-editor-text block whitespace-pre">
-                        {displayedCode}
-                        {currentIndex < codeText.length && (
-                          <motion.span
-                            className="inline-block w-1.5 sm:w-2 h-3 sm:h-4 md:h-5 bg-editor-accent ml-1 align-middle"
-                            animate={{ opacity: [1, 0] }}
-                            transition={{ duration: 0.8, repeat: Infinity }}
-                          />
-                        )}
-                      </code>
-                    </pre>
+                    <div className="font-mono text-xs sm:text-xs md:text-sm overflow-x-auto">
+                      <div className="text-editor-text">
+                        <div>
+                          <span className="text-editor-secondary">const</span>{' '}
+                          <span className="text-editor-text">elpi</span>{' '}
+                          <span className="text-editor-accent">=</span>{' '}
+                          <span className="text-editor-accent">{'{'}</span>
+                        </div>
+                        <div className="ml-2">
+                          <span className="text-editor-text-secondary">name:</span>{' '}
+                          <span className="text-editor-success">"Elpi Manafi"</span>,
+                        </div>
+                        <div className="ml-2">
+                          <span className="text-editor-text-secondary">role:</span>{' '}
+                          <span className="text-editor-success">"Principal Software Engineer"</span>,
+                        </div>
+                        <div className="ml-2">
+                          <span className="text-editor-text-secondary">specialties:</span>{' '}
+                          <span className="text-editor-accent">[</span>
+                        </div>
+                        <div className="ml-4">
+                          <span className="text-editor-success">"Frontend Architecture"</span>,
+                        </div>
+                        <div className="ml-4">
+                          <span className="text-editor-success">"AI/ML Integration"</span>,
+                        </div>
+                        <div className="ml-4">
+                          <span className="text-editor-success">"RAG Systems"</span>
+                        </div>
+                        <div className="ml-2">
+                          <span className="text-editor-accent">]</span>,
+                        </div>
+                        <div className="ml-2">
+                          <span className="text-editor-text-secondary">currentFocus:</span>{' '}
+                          <span className="text-editor-success">"Building intelligent, scalable web applications"</span>,
+                        </div>
+                        <div className="ml-2">
+                          <span className="text-editor-text-secondary">location:</span>{' '}
+                          <span className="text-editor-success">"San Jose, CA"</span>,
+                        </div>
+                        <div className="ml-2">
+                          <span className="text-editor-text-secondary">contact:</span>{' '}
+                          <span className="text-editor-accent">{'{'}</span>
+                        </div>
+                        <div className="ml-4">
+                          <span className="text-editor-text-secondary">email:</span>{' '}
+                          <span className="text-editor-success">"elpi.manafi@gmail.com"</span>,
+                        </div>
+                        <div className="ml-4">
+                          <span className="text-editor-text-secondary">linkedin:</span>{' '}
+                          <span className="text-editor-success">"linkedin.com/in/elpimanafi"</span>,
+                        </div>
+                        <div className="ml-4">
+                          <span className="text-editor-text-secondary">github:</span>{' '}
+                          <span className="text-editor-success">"github.com/emanafi"</span>
+                        </div>
+                        <div className="ml-2">
+                          <span className="text-editor-accent">{'}'}</span>
+                        </div>
+                        <div>
+                          <span className="text-editor-accent">{'}'}</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

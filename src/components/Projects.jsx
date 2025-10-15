@@ -85,16 +85,41 @@ const ProjectCard = ({ project, onClick }) => {
               {/* Links */}
               <div className="flex gap-3 pt-4 border-t border-editor-text-secondary/20">
                 {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="flex items-center gap-2 text-editor-text-secondary hover:text-editor-accent transition-colors text-sm group/link"
-                  >
-                    <Github className="w-4 h-4 group-hover/link:rotate-12 transition-transform" />
-                    <span>Code</span>
-                  </a>
+                  typeof project.githubUrl === 'string' ? (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex items-center gap-2 text-editor-text-secondary hover:text-editor-accent transition-colors text-sm group/link"
+                    >
+                      <Github className="w-4 h-4 group-hover/link:rotate-12 transition-transform" />
+                      <span>Code</span>
+                    </a>
+                  ) : (
+                    <div className="flex gap-2">
+                      <a
+                        href={project.githubUrl.frontend}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="flex items-center gap-1 text-editor-text-secondary hover:text-editor-accent transition-colors text-xs group/link"
+                      >
+                        <Github className="w-3 h-3 group-hover/link:rotate-12 transition-transform" />
+                        <span>Frontend</span>
+                      </a>
+                      <a
+                        href={project.githubUrl.backend}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="flex items-center gap-1 text-editor-text-secondary hover:text-editor-accent transition-colors text-xs group/link"
+                      >
+                        <Github className="w-3 h-3 group-hover/link:rotate-12 transition-transform" />
+                        <span>Backend</span>
+                      </a>
+                    </div>
+                  )
                 )}
                 {project.demoUrl && (
                   <a
@@ -165,14 +190,35 @@ const ProjectModal = ({ project, onClose }) => {
 
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
           {project.githubUrl && (
-            <Button
-              variant="primary"
-              href={project.githubUrl}
-              className="flex items-center gap-2"
-            >
-              <Github className="w-5 h-5" />
-              View on GitHub
-            </Button>
+            typeof project.githubUrl === 'string' ? (
+              <Button
+                variant="primary"
+                href={project.githubUrl}
+                className="flex items-center gap-2"
+              >
+                <Github className="w-5 h-5" />
+                View on GitHub
+              </Button>
+            ) : (
+              <div className="flex flex-col sm:flex-row gap-2">
+                <Button
+                  variant="primary"
+                  href={project.githubUrl.frontend}
+                  className="flex items-center gap-2"
+                >
+                  <Github className="w-5 h-5" />
+                  Frontend
+                </Button>
+                <Button
+                  variant="primary"
+                  href={project.githubUrl.backend}
+                  className="flex items-center gap-2"
+                >
+                  <Github className="w-5 h-5" />
+                  Backend
+                </Button>
+              </div>
+            )
           )}
           {project.demoUrl && (
             <Button

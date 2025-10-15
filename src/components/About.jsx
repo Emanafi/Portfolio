@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion';
+import { useMemo } from 'react';
 import { Button } from './ui/Button';
 import { Download, ArrowRight, Code2, Sparkles, Zap } from 'lucide-react';
 import { Tilt } from 'react-tilt';
+import { SyntaxTypingAnimation, tokenizeCode } from './ui/SyntaxTypingAnimation';
 
 const stats = [
   { label: 'Years Experience', value: '6+', icon: Code2, color: 'text-editor-accent' },
@@ -9,7 +11,27 @@ const stats = [
   { label: 'Technologies', value: '40+', icon: Zap, color: 'text-editor-success' },
 ];
 
+const codeText = `const elpi = {
+  name: "Elpi Manafi",
+  role: "Senior Software Engineer",
+  specialties: [
+    "Frontend Architecture",
+    "AI/ML Integration",
+    "RAG Systems"
+  ],
+  currentFocus: "Building smart web apps",
+  location: "San Jose, CA",
+  contact: {
+    email: "elpi.manafi@gmail.com",
+    linkedin: "linkedin.com/in/elpimanafi",
+    github: "github.com/emanafi"
+  }
+}`;
+
+
 export const About = () => {
+  // Tokenize the code for syntax-highlighted typing
+  const codeTokens = useMemo(() => tokenizeCode(codeText), []);
 
   return (
     <motion.section
@@ -49,9 +71,9 @@ export const About = () => {
 
                 {/* Line numbers and code */}
                 <div className="flex gap-1 sm:gap-2 md:gap-3 lg:gap-4 w-full max-w-full overflow-x-auto scrollbar-thin">
-                  {/* Line numbers - show lines 1-15 */}
+                  {/* Line numbers - show lines 1-18 */}
                   <div className="font-mono text-xs sm:text-xs md:text-sm text-editor-text-secondary/40 select-none flex-shrink-0 leading-[1.1rem] sm:leading-[1.25rem] md:leading-[1.5rem] pr-1 sm:pr-2 sticky left-0 bg-editor-surface/80 backdrop-blur-sm">
-                    {Array.from({ length: 15 }, (_, i) => (
+                    {Array.from({ length: 16 }, (_, i) => (
                       <div key={i} className="text-right h-[1.1rem] sm:h-[1.25rem] md:h-[1.5rem]">
                         {i + 1}
                       </div>
@@ -62,66 +84,11 @@ export const About = () => {
                   <div className="flex-1 min-w-0">
                     <div className="font-mono text-xs sm:text-xs md:text-sm overflow-x-auto">
                       <div className="text-editor-text">
-                        <div>
-                          <span className="text-editor-secondary">const</span>{' '}
-                          <span className="text-editor-text">elpi</span>{' '}
-                          <span className="text-editor-accent">=</span>{' '}
-                          <span className="text-editor-accent">{'{'}</span>
-                        </div>
-                        <div className="ml-2">
-                          <span className="text-editor-text-secondary">name:</span>{' '}
-                          <span className="text-editor-success">"Elpi Manafi"</span>,
-                        </div>
-                        <div className="ml-2">
-                          <span className="text-editor-text-secondary">role:</span>{' '}
-                          <span className="text-editor-success">"Principal Software Engineer"</span>,
-                        </div>
-                        <div className="ml-2">
-                          <span className="text-editor-text-secondary">specialties:</span>{' '}
-                          <span className="text-editor-accent">[</span>
-                        </div>
-                        <div className="ml-4">
-                          <span className="text-editor-success">"Frontend Architecture"</span>,
-                        </div>
-                        <div className="ml-4">
-                          <span className="text-editor-success">"AI/ML Integration"</span>,
-                        </div>
-                        <div className="ml-4">
-                          <span className="text-editor-success">"RAG Systems"</span>
-                        </div>
-                        <div className="ml-2">
-                          <span className="text-editor-accent">]</span>,
-                        </div>
-                        <div className="ml-2">
-                          <span className="text-editor-text-secondary">currentFocus:</span>{' '}
-                          <span className="text-editor-success">"Building intelligent, scalable web applications"</span>,
-                        </div>
-                        <div className="ml-2">
-                          <span className="text-editor-text-secondary">location:</span>{' '}
-                          <span className="text-editor-success">"San Jose, CA"</span>,
-                        </div>
-                        <div className="ml-2">
-                          <span className="text-editor-text-secondary">contact:</span>{' '}
-                          <span className="text-editor-accent">{'{'}</span>
-                        </div>
-                        <div className="ml-4">
-                          <span className="text-editor-text-secondary">email:</span>{' '}
-                          <span className="text-editor-success">"elpi.manafi@gmail.com"</span>,
-                        </div>
-                        <div className="ml-4">
-                          <span className="text-editor-text-secondary">linkedin:</span>{' '}
-                          <span className="text-editor-success">"linkedin.com/in/elpimanafi"</span>,
-                        </div>
-                        <div className="ml-4">
-                          <span className="text-editor-text-secondary">github:</span>{' '}
-                          <span className="text-editor-success">"github.com/emanafi"</span>
-                        </div>
-                        <div className="ml-2">
-                          <span className="text-editor-accent">{'}'}</span>
-                        </div>
-                        <div>
-                          <span className="text-editor-accent">{'}'}</span>
-                        </div>
+                        <SyntaxTypingAnimation 
+                          tokens={codeTokens}
+                          speed={15}
+                          className="leading-[1.1rem] sm:leading-[1.25rem] md:leading-[1.5rem]"
+                        />
                       </div>
                     </div>
                   </div>
@@ -166,7 +133,7 @@ export const About = () => {
               </h1>
 
               <p className="text-sm sm:text-base md:text-xl lg:text-2xl text-editor-text-secondary leading-relaxed break-words overflow-wrap-anywhere">
-                A <span className="text-editor-accent font-semibold">Principal Software Engineer</span> specializing 
+                A <span className="text-editor-accent font-semibold">Senior Software Engineer</span> specializing 
                 in building intelligent, scalable web applications. I design frontend systems, integrate AI/ML 
                 solutions, and collaborate with teams to deliver exceptional user experiences.
               </p>

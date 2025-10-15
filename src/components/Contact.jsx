@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion';
+import { useMemo } from 'react';
 import { Mail, Linkedin, Github, Phone, MapPin, Briefcase, Send, Sparkles } from 'lucide-react';
 import { Card } from './ui/Card';
 import { Tilt } from 'react-tilt';
+import { SyntaxTypingAnimation, tokenizeCode } from './ui/SyntaxTypingAnimation';
 
 const contactInfo = {
   email: "elpi.manafi@gmail.com",
@@ -10,6 +12,14 @@ const contactInfo = {
   phone: "(669) 244-5832",
   location: "San Jose, CA"
 };
+
+const contactText = `const contact = {
+  email: "${contactInfo.email}",
+  linkedin: "${contactInfo.linkedin}",
+  github: "${contactInfo.github}",
+  phone: "${contactInfo.phone}"
+}`;
+
 
 const ContactLink = ({ icon: Icon, label, value, href, index, color = 'text-editor-accent' }) => {
   return (
@@ -53,6 +63,9 @@ const ContactLink = ({ icon: Icon, label, value, href, index, color = 'text-edit
 };
 
 export const Contact = () => {
+  // Tokenize the contact code for syntax-highlighted typing
+  const contactTokens = useMemo(() => tokenizeCode(contactText), []);
+  
   const contacts = [
     {
       icon: Mail,
@@ -173,35 +186,11 @@ export const Contact = () => {
                     {/* Code content */}
                     <div className="flex-1 font-mono text-xs sm:text-sm overflow-x-auto">
                       <div className="text-editor-text">
-                        <div className="h-[1.25rem] sm:h-[1.5rem] leading-[1.25rem] sm:leading-[1.5rem] flex items-center">
-                          <span className="text-editor-secondary">const</span>
-                          <span className="text-editor-text">&nbsp;contact</span>
-                          <span className="text-editor-accent">&nbsp;=&nbsp;</span>
-                          <span className="text-editor-accent">{'{'}</span>
-                        </div>
-                        <div className="h-[1.25rem] sm:h-[1.5rem] leading-[1.25rem] sm:leading-[1.5rem] flex items-center">
-                          <span className="inline-block w-4"></span>
-                          <span className="text-editor-text-secondary">email:</span>{' '}
-                          <span className="text-editor-success">"{contactInfo.email}"</span>,
-                        </div>
-                        <div className="h-[1.25rem] sm:h-[1.5rem] leading-[1.25rem] sm:leading-[1.5rem] flex items-center">
-                          <span className="inline-block w-4"></span>
-                          <span className="text-editor-text-secondary">linkedin:</span>{' '}
-                          <span className="text-editor-success">"{contactInfo.linkedin}"</span>,
-                        </div>
-                        <div className="h-[1.25rem] sm:h-[1.5rem] leading-[1.25rem] sm:leading-[1.5rem] flex items-center">
-                          <span className="inline-block w-4"></span>
-                          <span className="text-editor-text-secondary">github:</span>{' '}
-                          <span className="text-editor-success">"{contactInfo.github}"</span>,
-                        </div>
-                        <div className="h-[1.25rem] sm:h-[1.5rem] leading-[1.25rem] sm:leading-[1.5rem] flex items-center">
-                          <span className="inline-block w-4"></span>
-                          <span className="text-editor-text-secondary">phone:</span>{' '}
-                          <span className="text-editor-success">"{contactInfo.phone}"</span>
-                        </div>
-                        <div className="h-[1.25rem] sm:h-[1.5rem] leading-[1.25rem] sm:leading-[1.5rem] flex items-center">
-                          <span className="text-editor-accent">{'}'}</span>
-                        </div>
+                        <SyntaxTypingAnimation 
+                          tokens={contactTokens}
+                          speed={20}
+                          className="leading-[1.25rem] sm:leading-[1.5rem]"
+                        />
                       </div>
                     </div>
                   </div>

@@ -1,26 +1,27 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,jsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        'editor-bg': '#1a1d23',
-        'editor-surface': '#252932',
-        'editor-accent': '#3b82f6',
-        'editor-secondary': '#8b5cf6',
-        'editor-success': '#10b981',
-        'editor-text': '#e5e7eb',
-        'editor-text-secondary': '#9ca3af',
+        bg: 'rgb(var(--bg-rgb) / <alpha-value>)',
+        'bg-2': 'rgb(var(--bg-2-rgb) / <alpha-value>)',
+        ink: 'rgb(var(--ink-rgb) / <alpha-value>)',
+        'ink-dim': 'rgb(var(--ink-dim-rgb) / <alpha-value>)',
+        'ink-faint': 'rgb(var(--ink-faint-rgb) / <alpha-value>)',
+        line: 'var(--line)',
+        acid: 'rgb(var(--acid-rgb) / <alpha-value>)',
+        cyan: 'rgb(var(--cyan-rgb) / <alpha-value>)',
+        violet: 'rgb(var(--violet-rgb) / <alpha-value>)',
+        pink: 'rgb(var(--pink-rgb) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['"DM Sans"', 'sans-serif'],
-        mono: ['"Fira Code"', 'monospace'],
+        sans: ['"Inter Tight Variable"', 'system-ui', 'sans-serif'],
+        display: ['Syne', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'serif'],
+        mono: ['"JetBrains Mono Variable"', 'monospace'],
       },
     },
   },
   plugins: [],
-}
-
+};

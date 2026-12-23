@@ -1,86 +1,40 @@
-# Portfolio Website
+# Elpi Manafi: Portfolio v3
 
-A premium portfolio website for Elpi Manafi, Senior Software Engineer, built with React and featuring a VS Code-inspired design.
+Personal site for Elpi Manafi, Senior Full-Stack AI Engineer.
 
-## Tech Stack
+## What's on the page
 
-- **React 18** - UI framework
-- **Vite** - Build tool and dev server
-- **Tailwind CSS** - Styling
-- **Framer Motion** - Animations
-- **Lucide React** - Icons
+- **Particle field**: about 42k GPU particles (Three.js + a custom shader) that morph between a sphere, galaxy, DNA helix, wave terrain and torus knot as you scroll. They react to the cursor, and a click sends a shockwave.
+- **Pipeline lab**: type a message and watch a toy, in-browser version of the per-message enrichment pipeline (one structured call, two schema layers, repair re-prompt) produce a standardized record.
+- **Experience**: a pinned, sideways-scrolling timeline from 2018 to now (stacks vertically on mobile).
+- **Selected work**: sticky stacked cards, each with its own generative canvas.
+- **Stack**: a drag-to-spin 3D tag sphere.
+- **Ask the agent**: a terminal that retrieves from the facts in `src/data/content.js`, shows its tool calls and scores, cites sources, and refuses when nothing matches. No API calls.
+- **Extras**: ⌘K command palette, the Konami code (↑↑↓↓←→←→BA), custom cursor, film grain, Lenis smooth scroll. Honors `prefers-reduced-motion`.
 
-## Features
+## Stack
 
-- 🎨 VS Code/Cursor-inspired design
-- ✨ Smooth animations with Framer Motion
-- 📱 Fully responsive (desktop, tablet, mobile)
-- ♿ Accessible with ARIA labels and keyboard navigation
-- 🎯 Single page application with smooth transitions
-- 🎭 Interactive components with hover effects
+React 18 · Vite · Tailwind · Three.js · GSAP + ScrollTrigger · Lenis · Framer Motion
 
-## Getting Started
-
-### Install Dependencies
+## Develop
 
 ```bash
 npm install
-```
-
-### Run Development Server
-
-```bash
-npm run dev
-```
-
-The site will be available at `http://localhost:5173`
-
-### Build for Production
-
-```bash
+npm run dev        # http://localhost:5173
 npm run build
-```
-
-### Preview Production Build
-
-```bash
 npm run preview
 ```
 
-## Project Structure
+## Editing content
+
+All copy lives in **`src/data/content.js`**: profile, manifesto, stats, experience, projects, skills, marquee words and the agent's knowledge base. The resume download is `public/Elpi_Resume.pdf`.
+
+## Layout
 
 ```
-/src
-  /components        # React components
-    /ui              # Reusable UI components
-  /data              # Content data files
-  /styles            # Global styles and Tailwind
-  App.jsx            # Main app component
-  main.jsx           # Entry point
-
-/public              # Static assets
+src/
+  App.jsx                 smooth scroll, section → particle-shape wiring, palette, easter eggs
+  data/content.js         every word on the site
+  lib/                    field state, text effects, enrichment + retrieval toys
+  components/             one file per section + ParticleField, Cursor, Nav, CommandPalette
 ```
-
-## Customization
-
-### Update Personal Info
-
-Edit the following files:
-- `/src/data/experience.js` - Work experience
-- `/src/data/projects.js` - Projects
-- `/src/data/skills.js` - Skills
-- `/src/components/About.jsx` - Hero section
-- `/src/components/Contact.jsx` - Contact information
-
-### Add Resume
-
-Place your resume PDF at `/public/resume.pdf`
-
-### Add Company Logos
-
-Add company logos to `/public/logos/` directory
-
-## License
-
-MIT
-

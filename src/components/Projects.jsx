@@ -1,301 +1,138 @@
-import { motion } from 'framer-motion';
-import { useState } from 'react';
-import { Github, ExternalLink, Star, Code2, Rocket } from 'lucide-react';
-import { Card } from './ui/Card';
-import { Badge } from './ui/Badge';
-import { Modal } from './ui/Modal';
-import { Button } from './ui/Button';
-import { projects } from '../data/projects';
-import { Tilt } from 'react-tilt';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowUpRight, Lock } from 'lucide-react';
+import { projects } from '../data/content';
+import { ProjectVisual } from './ProjectVisual';
 
-const ProjectCard = ({ project, onClick }) => {
+gsap.registerPlugin(ScrollTrigger);
+
+const Card = ({ p, i }) => {
+  const ref = useRef(null);
+
+  const onMove = (e) => {
+    const el = ref.current;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--mx', `${x * 100}%`);
+    el.style.setProperty('--my', `${y * 100}%`);
+    el.style.setProperty('--bx', `${x * 100}%`);
+    el.style.setProperty('--by', `${y * 100}%`);
+    gsap.to(el.querySelector('.card-inner'), { rotateY: (x - 0.5) * 6, rotateX: (0.5 - y) * 6, duration: 0.6, ease: 'power3' });
+  };
+  const onLeave = () => gsap.to(ref.current.querySelector('.card-inner'), { rotateY: 0, rotateX: 0, duration: 0.8, ease: 'elastic.out(1,0.5)' });
+
   return (
-    <motion.div
-      className={`h-full ${project.featured ? 'lg:col-span-2' : ''}`}
-      whileHover={{ y: -8 }}
-    >
-      <Tilt options={{ max: 8, scale: 1.02, speed: 400 }}>
-        <div 
-          onClick={onClick}
-          className="relative group cursor-pointer h-full"
+    <div className="proj-wrap relative flex items-start justify-center lg:sticky lg:top-[9vh] lg:h-[82vh] lg:min-h-[560px]" style={{ zIndex: i + 1 }}>
+      <article
+        ref={ref}
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
+        className="card proj-card relative h-full w-full [perspective:1400px]"
+        data-cursor="hover"
+      >
+        <div
+          className="card-inner relative grid h-full w-full overflow-hidden rounded-[28px] border border-line bg-[#0a0a0f] [transform-style:preserve-3d] lg:grid-cols-12"
+          style={{ boxShadow: `0 40px 120px -40px hsla(${p.hue},100%,60%,0.35)` }}
         >
-          {/* Animated glow */}
-          <div className="absolute inset-0 bg-gradient-to-br from-editor-accent/30 via-editor-secondary/20 to-transparent rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500 opacity-0 group-hover:opacity-100" />
-          
-          <div className="relative h-full glass-strong rounded-2xl overflow-hidden transition-all duration-300 group-hover:border-editor-accent/60">
-            {/* Project "Screenshot" Placeholder with gradient */}
-            <div className="relative h-48 bg-gradient-to-br from-editor-accent/20 via-editor-secondary/20 to-editor-success/10 overflow-hidden">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                >
-                  <Code2 className="w-16 h-16 text-editor-accent/30" />
-                </motion.div>
+          <div className="relative z-10 flex flex-col justify-between p-6 sm:p-10 lg:col-span-6">
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-xs" style={{ color: `hsl(${p.hue},100%,68%)` }}>{p.index}</span>
+                <span className="h-px w-8 bg-line" />
+                <span className="eyebrow !text-[10px]">{p.kicker}</span>
               </div>
-              
-              {/* Scan line effect */}
-              <motion.div
-                className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-editor-accent to-transparent"
-                animate={{ top: ['0%', '100%'] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-              />
-              
-              {project.featured && (
-                <div className="absolute top-4 right-4">
-                  <div className="flex items-center gap-2 px-3 py-1.5 bg-editor-bg/80 backdrop-blur-sm border border-yellow-500/50 rounded-full">
-                    <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
-                    <span className="text-xs font-mono text-yellow-500 uppercase tracking-wider">
-                      Featured
-                    </span>
-                  </div>
-                </div>
-              )}
+              <h3 className="mt-5 font-display text-[clamp(40px,5.5vw,92px)] font-extrabold leading-[0.88] tracking-[-0.04em]">{p.name}</h3>
+              <p className="mt-5 max-w-lg text-[14px] leading-relaxed text-ink-dim sm:text-[15px]">{p.description}</p>
             </div>
-
-            {/* Content */}
-            <div className="p-4 md:p-6 space-y-4">
-              <div>
-                <h3 className="text-xl md:text-2xl font-bold text-editor-text mb-2 group-hover:text-editor-accent transition-colors flex items-center gap-2">
-                  {project.name}
-                  <Rocket className="w-4 h-4 md:w-5 md:h-5 opacity-0 group-hover:opacity-100 transition-all" />
-                </h3>
-                
-                <p className="text-editor-accent text-xs md:text-sm mb-3 font-mono">
-                  {project.tagline}
-                </p>
-
-                <p className="text-editor-text-secondary text-sm md:text-base line-clamp-3">
-                  {project.description}
-                </p>
+            <div className="mt-6">
+              <div className="mb-5 flex items-baseline gap-3">
+                <span className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl" style={{ color: `hsl(${p.hue},100%,68%)` }}>{p.metric.value}</span>
+                <span className="font-mono text-[11px] uppercase tracking-widest text-ink-dim">{p.metric.label}</span>
               </div>
-
-              {/* Tech Stack */}
-              <div className="flex flex-wrap gap-2">
-                {project.tech.slice(0, 6).map((tech, index) => (
-                  <Badge key={index} variant="default">
-                    {tech}
-                  </Badge>
-                ))}
-                {project.tech.length > 6 && (
-                  <Badge variant="gray">+{project.tech.length - 6} more</Badge>
-                )}
+              <div className="flex flex-wrap gap-1.5">
+                {p.stack.map((s) => <span key={s} className="chip !text-[10px]">{s}</span>)}
               </div>
-
-              {/* Links */}
-              <div className="flex gap-3 pt-4 border-t border-editor-text-secondary/20">
-                {project.githubUrl && (
-                  typeof project.githubUrl === 'string' ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="flex items-center gap-2 text-editor-text-secondary hover:text-editor-accent transition-colors text-sm group/link"
-                    >
-                      <Github className="w-4 h-4 group-hover/link:rotate-12 transition-transform" />
-                      <span>Code</span>
-                    </a>
-                  ) : (
-                    <div className="flex gap-2">
-                      <a
-                        href={project.githubUrl.frontend}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="flex items-center gap-1 text-editor-text-secondary hover:text-editor-accent transition-colors text-xs group/link"
-                      >
-                        <Github className="w-3 h-3 group-hover/link:rotate-12 transition-transform" />
-                        <span>Frontend</span>
-                      </a>
-                      <a
-                        href={project.githubUrl.backend}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="flex items-center gap-1 text-editor-text-secondary hover:text-editor-accent transition-colors text-xs group/link"
-                      >
-                        <Github className="w-3 h-3 group-hover/link:rotate-12 transition-transform" />
-                        <span>Backend</span>
-                      </a>
-                    </div>
-                  )
-                )}
-                {project.demoUrl && (
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="flex items-center gap-2 text-editor-text-secondary hover:text-editor-accent transition-colors text-sm group/link"
-                  >
-                    <ExternalLink className="w-4 h-4 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform" />
-                    <span>Demo</span>
+              <div className="mt-5 flex flex-wrap gap-3">
+                {p.links.length ? p.links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-ink hover:text-acid">
+                    {l.label} <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
+                )) : (
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-ink-faint">
+                    <Lock className="h-3 w-3" /> private repo · demo on request
+                  </span>
                 )}
               </div>
             </div>
           </div>
-        </div>
-      </Tilt>
-    </motion.div>
-  );
-};
 
-const ProjectModal = ({ project, onClose }) => {
-  if (!project) return null;
-
-  return (
-    <Modal isOpen={!!project} onClose={onClose}>
-      <div className="p-4 sm:p-6 md:p-8">
-        {/* Header with gradient background */}
-        <div className="relative -m-4 sm:-m-6 md:-m-8 p-4 sm:p-5 md:p-6 bg-gradient-to-br from-editor-accent/20 via-editor-secondary/20 to-transparent border-b border-editor-text-secondary/20">
-          {project.featured && (
-            <div className="flex items-center gap-2 mb-2">
-              <Star className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-500 fill-yellow-500" />
-              <span className="text-xs sm:text-sm font-mono text-yellow-500 uppercase tracking-wider">
-                Featured Project
-              </span>
-            </div>
-          )}
-
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-editor-text mb-2">
-            {project.name}
-          </h2>
-
-          <p className="text-base sm:text-lg md:text-xl text-editor-accent font-mono">
-            {project.tagline}
-          </p>
-        </div>
-
-        <div className="prose prose-invert max-w-none mb-6 sm:mb-8 mt-8 sm:mt-10">
-          <p className="text-editor-text-secondary text-sm sm:text-base md:text-lg leading-relaxed">
-            {project.description}
-          </p>
-        </div>
-
-        <div className="mb-6 sm:mb-8">
-          <h3 className="text-base sm:text-lg font-semibold text-editor-text mb-3 sm:mb-4 flex items-center gap-2">
-            <Code2 className="w-4 h-4 sm:w-5 sm:h-5 text-editor-accent" />
-            Tech Stack
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {project.tech.map((tech, index) => (
-              <Badge key={index} variant="default">
-                {tech}
-              </Badge>
-            ))}
+          <div className="relative h-[260px] border-t lg:h-auto border-line lg:col-span-6 lg:border-l lg:border-t-0">
+            <div className="absolute inset-0" style={{ background: `radial-gradient(ellipse at 70% 30%, hsla(${p.hue},100%,55%,0.18), transparent 60%)` }} />
+            <ProjectVisual type={p.visual} hue={p.hue} />
+            <span className="absolute bottom-4 right-5 font-display text-[clamp(80px,12vw,180px)] font-extrabold leading-none outline-text">{p.index}</span>
           </div>
+          <div className="holo" />
+          <div className="proj-dim pointer-events-none absolute inset-0 rounded-[28px] bg-black opacity-0" />
         </div>
-
-        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-          {project.githubUrl && (
-            typeof project.githubUrl === 'string' ? (
-              <Button
-                variant="primary"
-                href={project.githubUrl}
-                className="flex items-center gap-2"
-              >
-                <Github className="w-5 h-5" />
-                View on GitHub
-              </Button>
-            ) : (
-              <div className="flex flex-col sm:flex-row gap-2">
-                <Button
-                  variant="primary"
-                  href={project.githubUrl.frontend}
-                  className="flex items-center gap-2"
-                >
-                  <Github className="w-5 h-5" />
-                  Frontend
-                </Button>
-                <Button
-                  variant="primary"
-                  href={project.githubUrl.backend}
-                  className="flex items-center gap-2"
-                >
-                  <Github className="w-5 h-5" />
-                  Backend
-                </Button>
-              </div>
-            )
-          )}
-          {project.demoUrl && (
-            <Button
-              variant="outline"
-              href={project.demoUrl}
-              className="flex items-center gap-2"
-            >
-              <ExternalLink className="w-5 h-5" />
-              Live Demo
-            </Button>
-          )}
-        </div>
-      </div>
-    </Modal>
+      </article>
+    </div>
   );
 };
 
 export const Projects = () => {
-  const [selectedProject, setSelectedProject] = useState(null);
+  const root = useRef(null);
 
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1024px)', () => {
+      const cards = gsap.utils.toArray('.proj-wrap');
+      cards.forEach((wrap, i) => {
+        if (i === cards.length - 1) return;
+        const card = wrap.querySelector('.proj-card');
+        gsap.to(card, {
+          scale: 0.9 - (cards.length - i) * 0.005,
+          y: -30,
+          ease: 'none',
+          scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 9%', scrub: true },
+        });
+        gsap.to(wrap.querySelector('.proj-dim'), {
+          opacity: 0.65, ease: 'none',
+          scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 9%', scrub: true },
+        });
+      });
+    }, root);
+    const ctx = gsap.context(() => {
+      gsap.from('.work-title .split-char', {
+        yPercent: 110, stagger: 0.03, duration: 1.1, ease: 'expo.out',
+        scrollTrigger: { trigger: '.work-title', start: 'top 80%' },
+      });
+    }, root);
+    return () => { ctx.revert(); mm.revert(); };
+  }, []);
+
+  const title = 'Selected work';
   return (
-    <motion.section
-      className="min-h-screen p-6 lg:p-12 relative"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-    >
-      <div className="max-w-7xl mx-auto relative z-10">
-        <motion.div
-          initial={{ y: -20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          className="mb-8 md:mb-12"
-        >
-          <div className="flex items-center gap-3 md:gap-4 mb-4">
-            <Rocket className="w-8 h-8 md:w-10 md:h-10 text-editor-accent" />
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-editor-text">
-              <span className="text-editor-accent font-mono">Projects</span>
-            </h2>
-          </div>
-          <p className="text-editor-text-secondary text-base md:text-lg">
-            Featured work and personal projects showcasing my expertise
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="grid grid-cols-1 lg:grid-cols-2 gap-8"
-          initial="hidden"
-          animate="visible"
-          variants={{
-            visible: {
-              transition: {
-                staggerChildren: 0.15
-              }
-            }
-          }}
-        >
-          {projects.map((project) => (
-            <motion.div
-              key={project.id}
-              variants={{
-                hidden: { opacity: 0, y: 30 },
-                visible: { opacity: 1, y: 0 }
-              }}
-            >
-              <ProjectCard
-                project={project}
-                onClick={() => setSelectedProject(project)}
-              />
-            </motion.div>
-          ))}
-        </motion.div>
-
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
+    <section ref={root} id="work" data-shape="3" className="relative z-10 px-[var(--gutter)] pb-[10vh] pt-[16vh]">
+      <div className="mb-10 flex items-center gap-4">
+        <span className="eyebrow">(04) Selected work</span>
+        <span className="h-px flex-1 bg-line" />
+        <span className="eyebrow">{String(projects.length).padStart(2, '0')} builds</span>
       </div>
-    </motion.section>
+      <h2 className="work-title mb-[8vh] font-display text-[clamp(56px,11vw,190px)] font-extrabold uppercase leading-[0.85] tracking-[-0.045em]">
+        <span className="split-line">
+          {Array.from(title).map((c, i) => (
+            <span key={i} className="split-char">{c === ' ' ? '\u00a0' : c}</span>
+          ))}
+        </span>
+        <span className="block font-serif text-[0.28em] font-normal normal-case italic tracking-normal text-ink-dim">
+          — things I built after hours, because I couldn’t not.
+        </span>
+      </h2>
+      <div className="space-y-[6vh]">
+        {projects.map((p, i) => <Card key={p.id} p={p} i={i} />)}
+      </div>
+    </section>
   );
 };

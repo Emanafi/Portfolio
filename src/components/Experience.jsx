@@ -8,10 +8,10 @@ gsap.registerPlugin(ScrollTrigger);
 const chapters = [...experience].reverse(); // tell it as a story: 2018 → now
 
 const Panel = ({ e, i }) => (
-  <article className="xp-panel relative flex min-h-[100svh] w-full shrink-0 flex-col justify-center px-[var(--gutter)] py-24 lg:w-[78vw] lg:py-0">
+  <article className="xp-panel relative flex w-full shrink-0 flex-col justify-center px-[var(--gutter)] py-20 lg:min-h-[100svh] lg:w-[78vw] lg:py-0">
     <span
       aria-hidden="true"
-      className="xp-year pointer-events-none absolute -top-[0.08em] right-[var(--gutter)] select-none font-display text-[clamp(140px,26vw,440px)] font-extrabold leading-none tracking-tighter outline-text lg:top-auto lg:bottom-[4vh]"
+      className="xp-year pointer-events-none absolute -top-[0.08em] right-[var(--gutter)] select-none font-display text-[clamp(110px,26vw,440px)] font-extrabold leading-none tracking-tighter outline-text lg:top-auto lg:bottom-[4vh]"
     >
       {e.year}
     </span>
@@ -22,7 +22,7 @@ const Panel = ({ e, i }) => (
         <span className="chip">{e.period}</span>
         {i === chapters.length - 1 && <span className="chip !border-acid/40 !text-acid">● current</span>}
       </div>
-      <h3 className="font-display text-[clamp(40px,6vw,96px)] font-extrabold leading-[0.9] tracking-[-0.035em]">{e.company}</h3>
+      <h3 className="font-display text-[clamp(32px,9.5vw,96px)] lg:text-[clamp(40px,6vw,96px)] font-extrabold leading-[0.9] tracking-[-0.035em]">{e.company}</h3>
       <p className="mt-3 font-serif text-[clamp(22px,2.4vw,36px)] italic text-ink-dim">{e.role}</p>
       <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-ink">{e.blurb}</p>
       <ul className="mt-8 grid gap-4 md:grid-cols-2">
@@ -92,8 +92,8 @@ export const Experience = () => {
       </div>
 
       <div ref={track} className="flex flex-col lg:h-[100svh] lg:flex-row">
-        <div className="flex min-h-[70svh] w-full shrink-0 flex-col justify-center px-[var(--gutter)] pt-32 lg:w-[72vw] lg:pt-0 lg:pr-[6vw]">
-          <h2 className="font-display text-[clamp(48px,7.4vw,150px)] font-extrabold uppercase leading-[0.85] tracking-[-0.04em]">
+        <div className="flex min-h-[60svh] w-full shrink-0 flex-col justify-center px-[var(--gutter)] pt-32 lg:w-[72vw] lg:pt-0 lg:pr-[6vw]">
+          <h2 className="font-display text-[clamp(32px,9.6vw,150px)] lg:text-[clamp(48px,7.4vw,150px)] font-extrabold uppercase leading-[0.85] tracking-[-0.04em]">
             Support desk<br />
             <span className="font-serif font-normal normal-case italic text-ink-dim">to</span>{' '}
             <span className="iridescent">Principal.</span>

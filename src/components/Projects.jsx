@@ -33,21 +33,21 @@ const Card = ({ p, i }) => {
         data-cursor="hover"
       >
         <div
-          className="card-inner relative grid h-full w-full overflow-hidden rounded-[28px] border border-line bg-[#0a0a0f] [transform-style:preserve-3d] lg:grid-cols-12"
+          className="card-inner relative grid h-full w-full overflow-hidden rounded-[28px] border border-line bg-[#0a0a0f] [transform-style:preserve-3d] grid-cols-1 lg:grid-cols-12"
           style={{ boxShadow: `0 40px 120px -40px hsla(${p.hue},100%,60%,0.35)` }}
         >
-          <div className="relative z-10 flex flex-col justify-between p-6 sm:p-10 lg:col-span-6">
+          <div className="relative z-10 flex min-w-0 flex-col justify-between p-5 sm:p-10 lg:col-span-6">
             <div>
               <div className="flex items-center gap-3">
                 <span className="font-mono text-xs" style={{ color: `hsl(${p.hue},100%,68%)` }}>{p.index}</span>
-                <span className="h-px w-8 bg-line" />
-                <span className="eyebrow !text-[10px]">{p.kicker}</span>
+                <span className="h-px w-8 shrink-0 bg-line" />
+                <span className="eyebrow !text-[10px] min-w-0">{p.kicker}</span>
               </div>
-              <h3 className="mt-5 font-display text-[clamp(40px,5.5vw,92px)] font-extrabold leading-[0.88] tracking-[-0.04em]">{p.name}</h3>
+              <h3 className="mt-5 font-display text-[clamp(28px,8vw,92px)] lg:text-[clamp(40px,5.5vw,92px)] font-extrabold leading-[0.88] tracking-[-0.04em]">{p.name}</h3>
               <p className="mt-5 max-w-lg text-[14px] leading-relaxed text-ink-dim sm:text-[15px]">{p.description}</p>
             </div>
             <div className="mt-6">
-              <div className="mb-5 flex items-baseline gap-3">
+              <div className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl" style={{ color: `hsl(${p.hue},100%,68%)` }}>{p.metric.value}</span>
                 <span className="font-mono text-[11px] uppercase tracking-widest text-ink-dim">{p.metric.label}</span>
               </div>
@@ -114,19 +114,24 @@ export const Projects = () => {
 
   const title = 'Selected work';
   return (
-    <section ref={root} id="work" data-shape="3" className="relative z-10 px-[var(--gutter)] pb-[10vh] pt-[16vh]">
+    <section ref={root} id="work" data-shape="3" className="relative z-10 px-[var(--gutter)] pb-[10vh] pt-24 md:pt-[16vh]">
       <div className="mb-10 flex items-center gap-4">
         <span className="eyebrow">(04) Selected work</span>
         <span className="h-px flex-1 bg-line" />
         <span className="eyebrow">{String(projects.length).padStart(2, '0')} builds</span>
       </div>
-      <h2 className="work-title mb-[8vh] font-display text-[clamp(56px,11vw,190px)] font-extrabold uppercase leading-[0.85] tracking-[-0.045em]">
+      <h2 className="work-title mb-[8vh] font-display text-[clamp(30px,8.6vw,190px)] font-extrabold uppercase leading-[0.85] tracking-[-0.045em] md:text-[clamp(56px,11vw,190px)]">
         <span className="split-line">
-          {Array.from(title).map((c, i) => (
-            <span key={i} className="split-char">{c === ' ' ? '\u00a0' : c}</span>
+          {title.split(' ').map((word, w) => (
+            <span key={w}>
+              {w > 0 && ' '}
+              <span className="inline-block whitespace-nowrap">
+                {Array.from(word).map((c, i) => <span key={i} className="split-char">{c}</span>)}
+              </span>
+            </span>
           ))}
         </span>
-        <span className="block font-serif text-[0.28em] font-normal normal-case italic tracking-normal text-ink-dim">
+        <span className="mt-2 block font-serif text-[17px] font-normal normal-case italic tracking-normal text-ink-dim md:mt-0 md:text-[0.28em]">
           — things I built after hours, because I couldn’t not.
         </span>
       </h2>

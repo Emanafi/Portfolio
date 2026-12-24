@@ -49,10 +49,11 @@ export const Nav = ({ active, progress, onPalette, scrollTo }) => {
           <button
             onClick={onPalette}
             className="chip !text-[#edece6] !border-[#edece6]/30"
-            aria-label="Open command palette"
+            aria-label="Open menu"
             data-cursor="hover"
           >
-            <kbd className="font-mono">⌘K</kbd>
+            <kbd className="font-mono [@media(hover:none)]:hidden">⌘K</kbd>
+            <span className="hidden font-mono uppercase tracking-widest [@media(hover:none)]:inline">Menu</span>
           </button>
           <Magnetic
             as="button"

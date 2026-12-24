@@ -29,7 +29,7 @@ export const Contact = ({ onCopy, scrollTo }) => {
   }, []);
 
   return (
-    <section ref={root} id="contact" data-shape="4" className="relative z-10 flex min-h-[100svh] flex-col justify-between px-[var(--gutter)] pb-8 pt-[16vh]">
+    <section ref={root} id="contact" data-shape="4" className="relative z-10 flex min-h-[100svh] flex-col justify-between px-[var(--gutter)] pb-8 pt-24 md:pt-[16vh]">
       <div className="flex items-center gap-4">
         <span className="eyebrow">(07) Contact</span>
         <span className="h-px flex-1 bg-line" />

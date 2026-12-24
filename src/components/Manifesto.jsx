@@ -58,7 +58,7 @@ export const Manifesto = () => {
   }, []);
 
   return (
-    <section ref={root} id="manifesto" data-shape="1" className="relative z-10 px-[var(--gutter)] py-[18vh]">
+    <section ref={root} id="manifesto" data-shape="1" className="relative z-10 px-[var(--gutter)] py-24 md:py-[18vh]">
       <div className="mb-10 flex items-center gap-4">
         <span className="eyebrow">(01) Manifesto</span>
         <span className="h-px flex-1 bg-line" />
@@ -71,7 +71,7 @@ export const Manifesto = () => {
         ))}
       </p>
 
-      <div className="stats mt-[14vh] grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="stats mt-16 md:mt-[14vh] grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((s, i) => <Stat key={s.label} s={s} i={i} />)}
       </div>
     </section>

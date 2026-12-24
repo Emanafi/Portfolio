@@ -174,7 +174,7 @@ export default function App() {
         {toast && (
           <motion.div
             role="status"
-            className="glass fixed bottom-6 left-1/2 z-[160] -translate-x-1/2 rounded-full px-5 py-3 font-mono text-xs text-ink"
+            className="glass fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-[160] w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-full px-5 py-3 text-center font-mono text-xs text-ink"
             initial={{ y: 30, opacity: 0, x: '-50%' }}
             animate={{ y: 0, opacity: 1, x: '-50%' }}
             exit={{ y: 20, opacity: 0, x: '-50%' }}

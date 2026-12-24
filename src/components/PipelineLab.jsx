@@ -90,7 +90,7 @@ export const PipelineLab = () => {
   const reset = () => { runId.current++; setStage(-1); setOut(''); setRepair(null); setBusy(false); setMs(null); };
 
   return (
-    <section ref={root} id="lab" data-shape="2" className="relative z-10 px-[var(--gutter)] py-[16vh]">
+    <section ref={root} id="lab" data-shape="2" className="relative z-10 px-[var(--gutter)] py-24 md:py-[16vh]">
       <div className="mb-10 flex items-center gap-4">
         <span className="eyebrow">(02) Pipeline lab</span>
         <span className="h-px flex-1 bg-line" />
@@ -118,17 +118,17 @@ export const PipelineLab = () => {
         </div>
 
         <div className="lab-in glass relative overflow-hidden rounded-3xl lg:col-span-7">
-          <div className="flex items-center justify-between border-b border-line px-5 py-3">
-            <div className="flex gap-1.5">
+          <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
+            <div className="flex shrink-0 gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
             </div>
-            <span className="font-mono text-[11px] text-ink-dim">enrichment.pipeline — toy build, runs in your browser</span>
-            <span className="font-mono text-[11px] tabular-nums text-acid">{ms != null ? `${ms}ms` : ''}</span>
+            <span className="min-w-0 truncate font-mono text-[11px] text-ink-dim">enrichment.pipeline<span className="hidden sm:inline"> — toy build, runs in your browser</span></span>
+            <span className="shrink-0 font-mono text-[11px] tabular-nums text-acid">{ms != null ? `${ms}ms` : ''}</span>
           </div>
 
-          <div className="p-5 sm:p-7">
+          <div className="p-4 sm:p-7">
             <label htmlFor="lab-input" className="eyebrow !text-[10px]">inbound.message</label>
             <textarea
               id="lab-input"
@@ -136,7 +136,7 @@ export const PipelineLab = () => {
               onChange={(e) => { setText(e.target.value); }}
               rows={3}
               maxLength={280}
-              className="mt-2 w-full resize-none rounded-xl border border-line bg-black/40 p-4 font-mono text-[13px] leading-relaxed text-ink focus:border-acid/50 focus:outline-none"
+              className="mt-2 w-full resize-none rounded-xl border border-line bg-black/40 p-3 font-mono text-base leading-relaxed text-ink sm:p-4 sm:text-[13px] focus:border-acid/50 focus:outline-none"
             />
             <div className="mt-3 flex items-center gap-3">
               <button
@@ -154,7 +154,7 @@ export const PipelineLab = () => {
             </div>
 
             {/* stage rail */}
-            <ol className="relative mt-8 grid grid-cols-5 gap-2">
+            <ol className="relative mt-8 grid grid-cols-5 gap-1 sm:gap-2">
               <div className="absolute left-[10%] right-[10%] top-[11px] h-px bg-line" />
               <div
                 className="absolute left-[10%] top-[11px] h-px bg-acid shadow-[0_0_12px_var(--acid)] transition-all duration-500"
@@ -175,7 +175,7 @@ export const PipelineLab = () => {
                       {state === 'done' ? '✓' : i + 1}
                       {state === 'live' && <span className={`absolute inset-0 animate-ping rounded-full ${isRepair && !repair.fixed ? 'bg-pink/40' : 'bg-acid/30'}`} />}
                     </span>
-                    <span className={`mt-2 text-[11px] font-semibold leading-tight sm:text-xs ${state === 'idle' ? 'text-ink-faint' : 'text-ink'}`}>{s.label}</span>
+                    <span className={`mt-2 text-[10px] font-semibold leading-tight sm:text-xs ${state === 'idle' ? 'text-ink-faint' : 'text-ink'}`}>{s.label}</span>
                     <span className="mt-0.5 hidden font-mono text-[9px] leading-tight text-ink-dim sm:block">{s.sub}</span>
                   </li>
                 );
@@ -188,7 +188,7 @@ export const PipelineLab = () => {
               </div>
             )}
 
-            <div data-lenis-prevent className="mt-6 h-[300px] overflow-y-auto no-scrollbar rounded-xl border border-line bg-black/50 p-4 font-mono text-[12px] leading-relaxed">
+            <div data-lenis-prevent className="mt-6 h-[300px] overflow-y-auto no-scrollbar rounded-xl border border-line bg-black/50 p-3 font-mono text-[11px] leading-relaxed sm:p-4 sm:text-[12px]">
               {out ? <JsonView text={out} /> : (
                 <span className="text-ink-faint">{busy ? 'awaiting structured output…' : '// the standardized record shows up here'}</span>
               )}

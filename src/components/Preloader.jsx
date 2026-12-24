@@ -49,11 +49,11 @@ export const Preloader = ({ onDone }) => {
       role="status"
       aria-label="Loading"
     >
-      <div className="pl-meta flex justify-between eyebrow">
+      <div className="pl-meta flex justify-between gap-4 eyebrow">
         <span>EM / Portfolio — 2026</span>
         <span>San Jose, CA</span>
       </div>
-      <div className="flex items-end justify-between gap-6">
+      <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div className="pl-meta font-mono text-xs text-ink-dim">
           {BOOT.slice(0, line + 1).map((b, i) => (
             <div key={b} className={i === line ? 'text-acid' : ''}>
@@ -63,7 +63,7 @@ export const Preloader = ({ onDone }) => {
           ))}
         </div>
         <div className="overflow-hidden">
-          <div className="pl-num font-display text-[clamp(96px,22vw,320px)] font-extrabold leading-[0.8] tracking-tighter tabular-nums">
+          <div className="pl-num whitespace-nowrap font-display text-[clamp(64px,20vw,320px)] sm:text-[clamp(96px,22vw,320px)] font-extrabold leading-[0.8] tracking-tighter tabular-nums">
             {pct}
             <span className="text-acid">%</span>
           </div>

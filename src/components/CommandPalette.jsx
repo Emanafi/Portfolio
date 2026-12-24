@@ -37,7 +37,10 @@ export const CommandPalette = ({ open, setOpen, scrollTo, actions }) => {
   }, [setOpen]);
 
   useEffect(() => {
-    if (open) { setQ(''); setSel(0); setTimeout(() => input.current?.focus(), 30); }
+    if (!open) return;
+    setQ(''); setSel(0);
+    // On touch screens this is a menu: don't pop the keyboard over it.
+    if (!window.matchMedia('(hover: none)').matches) setTimeout(() => input.current?.focus(), 30);
   }, [open]);
   useEffect(() => setSel(0), [q]);
 
@@ -53,7 +56,7 @@ export const CommandPalette = ({ open, setOpen, scrollTo, actions }) => {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[150] flex items-start justify-center bg-black/60 px-4 pt-[14vh] backdrop-blur-sm"
+          className="fixed inset-0 z-[150] flex items-start justify-center bg-black/60 px-4 pt-[10svh] backdrop-blur-sm sm:pt-[14vh]"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           onClick={() => setOpen(false)}
           data-lenis-prevent
@@ -72,13 +75,14 @@ export const CommandPalette = ({ open, setOpen, scrollTo, actions }) => {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 onKeyDown={onKeyDown}
-                placeholder="Type a command or search…"
-                className="w-full bg-transparent font-mono text-sm text-ink placeholder:text-ink-dim focus:outline-none"
+                placeholder="Search commands…"
+                className="w-full min-w-0 bg-transparent font-mono text-base text-ink placeholder:text-ink-dim focus:outline-none sm:text-sm"
                 aria-label="Search commands"
               />
-              <kbd className="chip !py-0.5">esc</kbd>
+              <kbd className="chip !py-0.5 [@media(hover:none)]:hidden">esc</kbd>
+              <button onClick={() => setOpen(false)} className="chip hidden !py-0.5 [@media(hover:none)]:inline-flex">close</button>
             </div>
-            <ul className="max-h-[50vh] overflow-y-auto p-2 no-scrollbar">
+            <ul className="max-h-[60svh] overflow-y-auto p-2 no-scrollbar sm:max-h-[50vh]">
               {list.length === 0 && <li className="px-4 py-6 text-center font-mono text-xs text-ink-dim">No matches. Try “agent”.</li>}
               {list.map((c, i) => {
                 const Icon = c.icon;
@@ -101,7 +105,7 @@ export const CommandPalette = ({ open, setOpen, scrollTo, actions }) => {
                 );
               })}
             </ul>
-            <div className="flex justify-between border-t border-line px-5 py-2.5 font-mono text-[10px] text-ink-dim">
+            <div className="flex justify-between border-t border-line px-5 py-2.5 font-mono text-[10px] text-ink-dim [@media(hover:none)]:hidden">
               <span>↑↓ navigate · ↵ run</span>
               <span>psst: ↑↑↓↓←→←→BA</span>
             </div>

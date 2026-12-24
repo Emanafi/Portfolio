@@ -11,7 +11,7 @@ const Panel = ({ e, i }) => (
   <article className="xp-panel relative flex w-full shrink-0 flex-col justify-center px-[var(--gutter)] py-20 lg:min-h-[100svh] lg:w-[78vw] lg:py-0">
     <span
       aria-hidden="true"
-      className="xp-year pointer-events-none absolute -top-[0.08em] right-[var(--gutter)] select-none font-display text-[clamp(110px,26vw,440px)] font-extrabold leading-none tracking-tighter outline-text lg:top-auto lg:bottom-[4vh]"
+      className="xp-year pointer-events-none absolute -top-[0.08em] right-[var(--gutter)] select-none font-display text-[clamp(64px,21vw,440px)] font-extrabold leading-none tracking-tighter outline-text lg:top-auto lg:bottom-[4vh] lg:text-[clamp(140px,26vw,440px)]"
     >
       {e.year}
     </span>

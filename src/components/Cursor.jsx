@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { isTouch } from '../lib/field';
 
 /** Blend-mode ring that grows over interactive elements and shows a label from data-cursor-label. */
 export const Cursor = () => {
@@ -8,7 +9,7 @@ export const Cursor = () => {
   const [label, setLabel] = useState('');
 
   useEffect(() => {
-    if (window.matchMedia('(hover: none)').matches) return undefined;
+    if (isTouch()) return undefined;
     const dx = gsap.quickTo(dot.current, 'x', { duration: 0.08 });
     const dy = gsap.quickTo(dot.current, 'y', { duration: 0.08 });
     const rx = gsap.quickTo(ring.current, 'x', { duration: 0.45, ease: 'power3' });

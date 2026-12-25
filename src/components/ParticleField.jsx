@@ -244,14 +244,14 @@ export const ParticleField = () => {
       field.ready = true;
       return undefined; // no WebGL: the page still works, just without the field
     }
-    const dpr = Math.min(window.devicePixelRatio, 1.75);
+    const dpr = Math.min(window.devicePixelRatio, touch ? 1.5 : 1.75);
     renderer.setPixelRatio(dpr);
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(el.clientWidth, el.clientHeight);
     renderer.setClearColor(0x000000, 0);
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(45, el.clientWidth / el.clientHeight, 0.1, 100);
     camera.position.set(0, 0, 8);
 
     const geometry = buildGeometry(count);
@@ -281,7 +281,7 @@ export const ParticleField = () => {
     scene.add(group);
 
     const fitScale = () => {
-      const aspect = window.innerWidth / window.innerHeight;
+      const aspect = el.clientWidth / el.clientHeight;
       uniforms.uScale.value = aspect < 1 ? Math.max(0.55, aspect * 1.05) : 1;
     };
     fitScale();
@@ -298,13 +298,18 @@ export const ParticleField = () => {
       if (e.target.closest('a, button, input, textarea, [role="dialog"]')) return;
       field.pulseAt = uniforms.uTime.value;
     };
+    let width = el.clientWidth;
     const onResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+      // Showing or hiding the mobile address bar fires resize mid-scroll. Rebuilding the
+      // framebuffer then blanks the canvas and stalls the swipe, so only react to rotation.
+      if (touch && el.clientWidth === width) return;
+      width = el.clientWidth;
+      camera.aspect = el.clientWidth / el.clientHeight;
       camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setSize(el.clientWidth, el.clientHeight);
       fitScale();
     };
-    window.addEventListener('pointermove', onMove, { passive: true });
+    if (!touch) window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerleave', onLeave);
     window.addEventListener('click', onClick);
     window.addEventListener('resize', onResize);
@@ -312,17 +317,31 @@ export const ParticleField = () => {
     const clock = new THREE.Clock();
     let raf = 0;
     let visible = true;
-    const onVis = () => { visible = document.visibilityState === 'visible'; if (visible) { clock.getDelta(); loop(); } };
+    let frameMs = 16;
+    let dimmed = false;
+    if (touch) el.style.opacity = 0.5;
+    const onVis = () => { visible = document.visibilityState === 'visible'; cancelAnimationFrame(raf); if (visible) { clock.getDelta(); loop(); } };
     document.addEventListener('visibilitychange', onVis);
 
     const loop = () => {
       if (!visible) return;
       raf = requestAnimationFrame(loop);
       const dt = Math.min(clock.getDelta(), 0.05);
+      // phone struggling to keep up: drop the resolution once rather than stutter
+      frameMs += (dt * 1000 - frameMs) * 0.03;
+      if (touch && frameMs > 22 && uniforms.uTime.value > 4 && uniforms.uPixelRatio.value > 1) {
+        uniforms.uPixelRatio.value = 1;
+        renderer.setPixelRatio(1);
+      }
       const speed = reduced ? 0.25 : 1;
       uniforms.uTime.value += dt * speed;
       const t = uniforms.uTime.value;
       field.time = t;
+      // on a phone the field sits right behind the copy: fade it back once past the hero
+      if (touch && dimmed !== field.target > 0) {
+        dimmed = !dimmed;
+        el.style.opacity = dimmed ? 0.4 : 0.5;
+      }
 
       uniforms.uMorph.value += (field.target - uniforms.uMorph.value) * Math.min(1, dt * 1.6);
       uniforms.uChaos.value += (field.chaos - uniforms.uChaos.value) * Math.min(1, dt * 2.5);
@@ -366,8 +385,7 @@ export const ParticleField = () => {
     <div
       ref={mount}
       aria-hidden="true"
-      className="fixed inset-0 z-0 pointer-events-none"
-      style={{ maskImage: 'radial-gradient(ellipse 120% 100% at 50% 50%, #000 55%, transparent 100%)' }}
+      className="particle-field fixed inset-x-0 top-0 z-0 h-screen pointer-events-none transition-opacity duration-700"
     />
   );
 };

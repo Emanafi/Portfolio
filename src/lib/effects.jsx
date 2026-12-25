@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { isTouch, prefersReducedMotion } from './field';
 
 const GLYPHS = '!<>-_\\/[]{}—=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 
@@ -40,6 +41,35 @@ export const Scramble = ({ text, className, ...opts }) => {
   );
 };
 
+/**
+ * Entrance animations for touch screens. ScrollTrigger works from cached positions and waits for
+ * scroll events, so on phones a reveal could fire late or never and leave text invisible. These
+ * observe the real elements instead, and anything a fast flick has already carried well into view
+ * is shown at once. Returns a cleanup function.
+ */
+export function onEnter(targets, play) {
+  const io = new IntersectionObserver((entries) => {
+    const seen = entries.filter((e) => e.isIntersecting);
+    seen.forEach((e, i) => {
+      io.unobserve(e.target);
+      play(e.target, i, e.boundingClientRect.top < window.innerHeight * 0.5);
+    });
+  }, { rootMargin: '100000px 0px 0px 0px' }); // everything above the fold line counts, even if jumped past
+  gsap.utils.toArray(targets).forEach((el) => io.observe(el));
+  return () => io.disconnect();
+}
+
+export function revealOnTouch(targets, from = { y: 28 }) {
+  if (prefersReducedMotion()) return () => {};
+  const els = gsap.utils.toArray(targets);
+  gsap.set(els, { ...from, opacity: 0 });
+  const stop = onEnter(els, (el, i, late) => gsap.to(el, {
+    x: 0, y: 0, scale: 1, opacity: 1, ease: 'power3.out', clearProps: 'transform,opacity',
+    duration: late ? 0.2 : 0.8, delay: late ? 0 : Math.min(i, 4) * 0.07,
+  }));
+  return () => { stop(); gsap.killTweensOf(els); gsap.set(els, { clearProps: 'transform,opacity' }); };
+}
+
 /** Splits a string into per-character spans for GSAP. */
 export const SplitChars = ({ text, className = '', charClass = '' }) => {
   // Group characters by word so lines only ever break between words.
@@ -67,7 +97,7 @@ export function useMagnetic(strength = 0.35) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia('(hover: none)').matches) return undefined;
+    if (!el || isTouch()) return undefined;
     const xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
     const yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
     const move = (e) => {

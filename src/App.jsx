@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ParticleField } from './components/ParticleField';
 import { Preloader } from './components/Preloader';
@@ -17,10 +18,10 @@ import { Projects } from './components/Projects';
 import { SkillSphere } from './components/SkillSphere';
 import { AgentTerminal } from './components/AgentTerminal';
 import { Contact } from './components/Contact';
-import { field, prefersReducedMotion } from './lib/field';
+import { field, isTouch, prefersReducedMotion } from './lib/field';
 import { marquee, profile } from './data/content';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 const ACIDS = ['212 255 58', '94 242 255', '255 106 213', '169 139 255', '255 177 58'];
@@ -28,10 +29,10 @@ const ACIDS = ['212 255 58', '94 242 255', '255 106 213', '169 139 255', '255 17
 export default function App() {
   const [started, setStarted] = useState(false);
   const [active, setActive] = useState('top');
-  const [progress, setProgress] = useState(0);
   const [palette, setPalette] = useState(false);
   const [toast, setToast] = useState('');
   const lenis = useRef(null);
+  const rail = useRef(null); // nav progress bar, written directly so scrolling never re-renders the page
   const god = useRef(null);
 
   const say = useCallback((msg) => {
@@ -41,8 +42,9 @@ export default function App() {
   }, []);
 
   // Smooth scroll, driven by GSAP's ticker so ScrollTrigger stays in sync.
+  // Touch devices keep native scrolling: Lenis would only add blocking touch listeners there.
   useEffect(() => {
-    if (prefersReducedMotion()) return undefined;
+    if (prefersReducedMotion() || isTouch()) return undefined;
     const l = new Lenis({ lerp: 0.09, smoothWheel: true });
     lenis.current = l;
     if (import.meta.env.DEV) window.__lenis = l;
@@ -76,10 +78,10 @@ export default function App() {
     const prog = ScrollTrigger.create({
       start: 0,
       end: 'max',
-      onUpdate: (s) => { setProgress(s.progress); update(); },
+      onUpdate: (s) => { if (rail.current) rail.current.style.height = `${s.progress * 100}%`; update(); },
       onRefresh: update,
     });
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    document.fonts?.ready.then(() => ScrollTrigger.refresh(true));
     return () => prog.kill();
   }, []);
 
@@ -94,7 +96,12 @@ export default function App() {
     const el = document.getElementById(id);
     if (!el) return;
     if (lenis.current) lenis.current.scrollTo(el, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) });
-    else el.scrollIntoView({ behavior: 'smooth' });
+    else if (prefersReducedMotion()) el.scrollIntoView();
+    else {
+      // the same glide as Lenis on desktop; a finger on the screen takes over straight away
+      const glide = gsap.to(window, { scrollTo: { y: el, autoKill: false }, duration: 1.8, ease: 'power3.out' });
+      window.addEventListener('touchstart', () => glide.kill(), { passive: true, once: true });
+    }
   }, []);
 
   const actions = useMemo(() => ({
@@ -146,6 +153,7 @@ export default function App() {
   // Lock scroll under the palette
   useEffect(() => {
     if (palette) lenis.current?.stop(); else if (started) lenis.current?.start();
+    if (!lenis.current) document.documentElement.classList.toggle('scroll-locked', palette);
   }, [palette, started]);
 
   return (
@@ -154,7 +162,7 @@ export default function App() {
       <div className="scanlines" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       <Cursor />
-      <Nav active={active} progress={progress} onPalette={() => setPalette(true)} scrollTo={scrollTo} />
+      <Nav active={active} railRef={rail} onPalette={() => setPalette(true)} scrollTo={scrollTo} />
       <CommandPalette open={palette} setOpen={setPalette} scrollTo={scrollTo} actions={actions} />
 
       <main className="relative z-[2] overflow-x-clip">

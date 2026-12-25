@@ -3,7 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Copy } from 'lucide-react';
 import { profile } from '../data/content';
-import { Magnetic, SplitChars } from '../lib/effects';
+import { Magnetic, onEnter, revealOnTouch, SplitChars } from '../lib/effects';
+import { isTouch } from '../lib/field';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,14 +19,19 @@ export const Contact = ({ onCopy, scrollTo }) => {
   const root = useRef(null);
 
   useEffect(() => {
+    const stops = [];
     const ctx = gsap.context(() => {
-      gsap.from('.cta-line .split-char', {
-        yPercent: 120, rotate: 8, stagger: 0.025, duration: 1.2, ease: 'expo.out',
-        scrollTrigger: { trigger: '.cta', start: 'top 80%' },
+      const headline = gsap.from('.cta-line .split-char', {
+        yPercent: 120, rotate: 8, stagger: 0.025, duration: 1.2, ease: 'expo.out', clearProps: 'transform',
+        ...(isTouch() ? { paused: true } : { scrollTrigger: { trigger: '.cta', start: 'top 80%' } }),
       });
-      gsap.from('.cta-foot', { y: 40, opacity: 0, duration: 1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.cta-foot', start: 'top bottom' } });
+      if (isTouch()) {
+        stops.push(onEnter('.cta', () => headline.play()), revealOnTouch('.cta-foot', { y: 20 }));
+        return;
+      }
+      gsap.from('.cta-foot', { y: 28, opacity: 0, duration: 1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.cta-foot', start: 'top bottom' } });
     }, root);
-    return () => ctx.revert();
+    return () => { stops.forEach((stop) => stop()); ctx.revert(); };
   }, []);
 
   return (
@@ -35,7 +41,7 @@ export const Contact = ({ onCopy, scrollTo }) => {
         <span className="h-px flex-1 bg-line" />
       </div>
 
-      <div className="cta">
+      <div className="cta py-12 md:py-0">
         <p className="mb-6 font-mono text-[13px] text-acid">● Open to conversations about agents, data platforms and hard problems</p>
         <h2 className="font-display font-extrabold uppercase leading-[0.82] tracking-[-0.05em]">
           <span className="cta-line split-line text-[clamp(52px,12vw,230px)]"><SplitChars text="Let’s build" /></span>

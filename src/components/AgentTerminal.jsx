@@ -3,7 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { knowledge } from '../data/content';
 import { retrieve } from '../lib/retrieve';
-import { field } from '../lib/field';
+import { revealOnTouch } from '../lib/effects';
+import { field, isTouch } from '../lib/field';
 
 const SUGGEST = [
   'What is he building right now?',
@@ -37,6 +38,7 @@ export const AgentTerminal = () => {
   }, [log]);
 
   useEffect(() => {
+    if (isTouch()) return revealOnTouch(root.current.querySelectorAll('.term'), { y: 48 });
     const ctx = gsap.context(() => {
       gsap.from('.term', { y: 100, rotateX: 14, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: root.current, start: 'top 70%' } });
     }, root);
@@ -118,7 +120,7 @@ export const AgentTerminal = () => {
           {log.map((e, i) => {
             if (e.kind === 'user') return <div key={i} className="mt-4 text-ink"><span className="text-acid">visitor ❯</span> {e.text}</div>;
             if (e.kind === 'sys') return <div key={i} className="mt-2 text-ink-dim">{e.text}</div>;
-            if (e.kind === 'tool') return <div key={i} className="mt-2 text-violet">⚙ {e.text}</div>;
+            if (e.kind === 'tool') return <div key={i} className="mt-2 text-violet">{'⚙\uFE0E'} {e.text}</div>;
             if (e.kind === 'hits') return (
               <div key={i} className="mt-1 space-y-0.5 pl-4">
                 {e.hits.length === 0 && <div className="text-ink-faint">↳ 0 chunks matched</div>}
@@ -148,7 +150,7 @@ export const AgentTerminal = () => {
         </div>
 
         <div className="border-t border-line px-4 py-4 sm:px-7">
-          <div data-lenis-prevent className="no-scrollbar -mx-4 mb-3 flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
+          <div data-lenis-prevent className="no-scrollbar -mx-4 mb-3 flex gap-1.5 overflow-x-auto overflow-y-hidden px-4 sm:mx-0 sm:flex-wrap sm:px-0">
             {SUGGEST.map((s) => (
               <button key={s} disabled={busy} onClick={() => ask(s)} className="chip shrink-0 whitespace-nowrap !text-[10.5px] disabled:opacity-40">{s}</button>
             ))}

@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { manifesto, stats } from '../data/content';
+import { revealOnTouch } from '../lib/effects';
+import { isTouch } from '../lib/field';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,7 +42,16 @@ export const Manifesto = () => {
   const accent = new Set(['real', 'data', 'approval', 'gates.', 'schema', 'cites', 'sources.', 'measured,']);
 
   useEffect(() => {
+    const stopReveal = isTouch() ? revealOnTouch(root.current.querySelectorAll('.stat')) : undefined;
     const ctx = gsap.context(() => {
+      if (isTouch()) {
+        // still lights up word by word, but legible throughout and done before mid-screen
+        gsap.fromTo('.mword', { opacity: 0.4 }, {
+          opacity: 1, stagger: 0.1, ease: 'none',
+          scrollTrigger: { trigger: '.mtext', start: 'top 90%', end: 'bottom 90%', scrub: 0.3 },
+        });
+        return;
+      }
       gsap.fromTo(
         '.mword',
         { opacity: 0.1, filter: 'blur(4px)' },
@@ -54,7 +65,7 @@ export const Manifesto = () => {
         scrollTrigger: { trigger: '.stats', start: 'top 85%' },
       });
     }, root);
-    return () => ctx.revert();
+    return () => { stopReveal?.(); ctx.revert(); };
   }, []);
 
   return (

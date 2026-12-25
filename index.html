@@ -4,21 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#050507" />
-    <meta name="description" content="Elpi Manafi: Senior Full-Stack AI Engineer. Agents, RAG, structured-output pipelines and the data platforms underneath them." />
-    <meta name="keywords" content="Elpi Manafi, AI Engineer, Full-Stack, RAG, Agents, MCP, Claude, Bedrock, React, Spring Boot" />
-    <meta name="author" content="Elpi Manafi" />
-    <meta property="og:title" content="Elpi Manafi | Senior Full-Stack AI Engineer" />
-    <meta property="og:description" content="Agents with approval gates. Pipelines with schema validation. Retrieval that cites its sources." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://elpimanafi.fyi/" />
-    <meta property="og:site_name" content="Elpi Manafi" />
-    <link rel="canonical" href="https://elpimanafi.fyi/" />
+    <!-- title, description, social and structured data come from src/lib/seo.js at build time -->
+    <!--seo-->
     <link rel="icon" type="image/svg+xml" href="/laptop-favicon-transparent.svg" />
-    <title>Elpi Manafi | Senior Full-Stack AI Engineer</title>
+    <!-- headline font: without the preload the hero reflows when it swaps in -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/syne/files/syne-latin-800-normal.woff2" />
+    <noscript><style>.preloader { display: none !important; }</style></noscript>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>Elpi Manafi, Senior Full-Stack AI Engineer. Email elpi.manafi@gmail.com</noscript>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

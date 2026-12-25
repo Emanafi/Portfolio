@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { knowledge } from '../data/content';
 import { retrieve } from '../lib/retrieve';
 import { field } from '../lib/field';
 
@@ -167,6 +169,21 @@ export const AgentTerminal = () => {
           </form>
         </div>
       </div>
+
+      {/* The same facts without the typing, for people in a hurry and for search engines. */}
+      <details className="group mx-auto mt-6 max-w-4xl" onToggle={() => ScrollTrigger.refresh()}>
+        <summary className="chip list-none [&::-webkit-details-marker]:hidden" data-cursor="hover">
+          <span className="text-acid transition-transform group-open:rotate-45">+</span> read everything the agent knows
+        </summary>
+        <dl className="glass mt-6 grid gap-x-10 gap-y-6 rounded-3xl p-5 sm:p-8 md:grid-cols-2">
+          {knowledge.map((k) => (
+            <div key={k.id} className="border-t border-line pt-4">
+              <dt className="eyebrow !text-[10px]">{k.title}</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-ink-dim">{k.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
     </section>
   );
 };

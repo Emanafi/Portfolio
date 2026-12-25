@@ -44,7 +44,8 @@ export const Preloader = ({ onDone }) => {
   return (
     <div
       ref={root}
-      className="fixed inset-0 z-[200] flex flex-col justify-between bg-[#050507] p-[var(--gutter)]"
+      data-nosnippet=""
+      className="preloader fixed inset-0 z-[200] flex flex-col justify-between bg-[#050507] p-[var(--gutter)]"
       style={{ clipPath: 'inset(0 0 0 0)' }}
       role="status"
       aria-label="Loading"

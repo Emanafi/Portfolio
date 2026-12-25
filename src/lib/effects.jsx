@@ -34,7 +34,7 @@ export function useScramble(text, { duration = 900, delay = 0, start = true } = 
 export const Scramble = ({ text, className, ...opts }) => {
   const out = useScramble(text, opts);
   return (
-    <span className={className} aria-label={text}>
+    <span className={className} role="img" aria-label={text}>
       <span aria-hidden="true">{out || '\u00a0'}</span>
     </span>
   );
@@ -46,7 +46,7 @@ export const SplitChars = ({ text, className = '', charClass = '' }) => {
   const words = text.split(/(\s+)/);
   let k = 0;
   return (
-    <span className={className} aria-label={text}>
+    <span className={className} role="img" aria-label={text}>
       {words.map((w, wi) =>
         /^\s+$/.test(w) ? (
           <span key={wi} aria-hidden="true" className={`split-char ${charClass}`}>{'\u00a0'}</span>

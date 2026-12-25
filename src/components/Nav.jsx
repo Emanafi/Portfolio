@@ -14,12 +14,13 @@ export const SECTIONS = [
 ];
 
 const useClock = (tz) => {
-  const [now, setNow] = useState(() => new Date());
+  const [now, setNow] = useState(null); // set on mount: prerendered HTML can't know the time
   useEffect(() => {
+    setNow(new Date());
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
-  return now.toLocaleTimeString('en-US', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  return now?.toLocaleTimeString('en-US', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
 };
 
 export const Nav = ({ active, progress, onPalette, scrollTo }) => {
@@ -44,7 +45,7 @@ export const Nav = ({ active, progress, onPalette, scrollTo }) => {
 
         <div className="flex items-center gap-2 sm:gap-4 text-[#edece6]">
           <span className="hidden font-mono text-[11px] tabular-nums tracking-widest lg:inline">
-            SJC {time}
+            SJC {time ?? '--:--:--'}
           </span>
           <button
             onClick={onPalette}

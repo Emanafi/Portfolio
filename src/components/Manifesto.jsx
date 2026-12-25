@@ -13,7 +13,7 @@ const Stat = ({ s, i }) => {
       v: s.value,
       duration: 2,
       ease: 'power3.out',
-      scrollTrigger: { trigger: num.current, start: 'top 85%' },
+      scrollTrigger: { trigger: num.current, start: 'top bottom' },
       onUpdate: () => { if (num.current) num.current.textContent = Math.round(o.v); },
     });
     return () => tw.kill();
@@ -24,7 +24,7 @@ const Stat = ({ s, i }) => {
       <span className="eyebrow !text-[10px]">{String(i + 1).padStart(2, '0')}</span>
       <div className="mt-3 font-display text-[clamp(52px,7vw,104px)] font-extrabold leading-none tracking-tighter tabular-nums">
         <span className="text-ink-dim">{s.prefix}</span>
-        <span ref={num}>0</span>
+        <span ref={num}>{s.value}</span>
         <span className="text-acid">{s.suffix}</span>
       </div>
       <p className="mt-3 max-w-[22ch] text-sm leading-snug text-ink-dim">{s.label}</p>
@@ -66,7 +66,7 @@ export const Manifesto = () => {
       <p className="mtext max-w-[22ch] font-display text-[clamp(34px,5.6vw,92px)] font-bold leading-[1.02] tracking-[-0.03em] sm:max-w-none">
         {words.map((w, i) => (
           <span key={i} className={`mword inline-block mr-[0.25em] ${accent.has(w) ? 'font-serif font-normal italic text-acid tracking-normal' : ''}`}>
-            {w}
+            {w + ' ' /* keeps the words apart when read as plain text */}
           </span>
         ))}
       </p>

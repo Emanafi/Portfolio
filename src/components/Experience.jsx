@@ -34,7 +34,7 @@ const Panel = ({ e, i }) => (
         ))}
       </ul>
       <div className="mt-8 flex flex-wrap gap-2">
-        {e.tags.map((t) => <span key={t} className="chip">{t}</span>)}
+        {e.tags.map((t) => <span key={t} className="chip">{t + ' '}</span>)}
       </div>
     </div>
   </article>
@@ -109,7 +109,7 @@ export const Experience = () => {
       <div className="absolute bottom-8 left-[var(--gutter)] right-[var(--gutter)] hidden h-px bg-line lg:block">
         <div ref={bar} className="h-px origin-left bg-acid" style={{ transform: 'scaleX(0)' }} />
         <div className="mt-3 flex justify-between font-mono text-[10px] text-ink-dim">
-          {chapters.map((c) => <span key={c.id}>{c.year}</span>)}
+          {chapters.map((c) => <span key={c.id}>{c.year + ' '}</span>)}
         </div>
       </div>
     </section>

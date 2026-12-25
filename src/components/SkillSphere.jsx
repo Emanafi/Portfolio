@@ -130,7 +130,7 @@ export const SkillSphere = () => {
                 className="absolute left-0 top-0 whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[11px] sm:text-[14px] will-change-transform"
                 style={{ borderColor: `${it.color}55`, color: it.color, background: 'rgba(5,5,7,0.6)' }}
               >
-                {it.name}
+                {it.name + ' '}
               </span>
             ))}
           </div>

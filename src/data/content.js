@@ -3,8 +3,8 @@
 
 export const profile = {
   name: 'Elpi Manafi',
-  first: 'ELPI',
-  last: 'MANAFI',
+  first: 'Elpi',
+  last: 'Manafi',
   title: 'Senior Full-Stack AI Engineer',
   roles: [
     'Senior Full-Stack AI Engineer',
@@ -21,6 +21,14 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/elpimanafi',
   github: 'https://github.com/emanafi',
   resume: '/Elpi_Resume.pdf',
+  site: 'https://elpimanafi.fyi',
+  ogImage: '/og.png',
+  // Search-result snippet: keep it under ~160 characters.
+  metaDescription:
+    'Elpi Manafi is a Senior Full-Stack AI Engineer in San Jose, CA building AI agents, RAG systems and data pipelines. Former Principal Engineer at iCIMS.',
+  // Third-person summary for structured data, llms.txt and the agent's index.
+  bio:
+    'Elpi Manafi is a Senior Full-Stack AI Engineer based in San Jose, California, specializing in AI agents, retrieval-augmented generation (RAG), LLM data pipelines and Model Context Protocol (MCP) servers. Previously Principal Software Engineer at iCIMS.',
   summary:
     'I build the data, analytics and AI systems behind products: platforms that pull records from many databases and integrations into one place, agents that act on them safely, and pipelines that turn raw text into structured signal.',
 };
@@ -208,6 +216,7 @@ export const marquee = [
 // Knowledge base for the on-page "ask my agent" terminal.
 // Retrieval is a tiny keyword scorer that runs in the browser — no API calls.
 export const knowledge = [
+  { id: 'bio', title: 'who is Elpi Manafi', keys: 'bio biography background overview introduction introduce', text: profile.bio },
   { id: 'now', title: 'current role', keys: 'now current job work today stealth startup company where role present doing', text: 'Right now Elpi is a Senior Full-Stack AI Engineer at a stealth AI startup (since December 2025), building the AI layer of an enterprise workforce-messaging platform across SMS, RCS, WhatsApp, email and Slack.' },
   { id: 'agent', title: 'analytics agent', keys: 'agent agents tools bedrock claude analytics operations approval writes', text: 'He shipped an analytics and operations agent with 31 tools on AWS Bedrock (Claude). Read tools hit a read-only datasource under a hard statement timeout, and every customer-affecting write is an approval-gated proposal.' },
   { id: 'pipeline', title: 'enrichment pipeline', keys: 'pipeline enrichment structured output llm passes schema validation sentiment intent entities', text: 'He designed a per-message enrichment pipeline that collapsed four LLM passes into a single structured-output call, emitting intent, mood, sentiment, 12 canonical entities and 10 topics, guarded by two-layer schema validation and a self-healing repair re-prompt.' },

@@ -47,10 +47,11 @@ export const Hero = ({ started }) => {
       <h1 className="relative select-none font-display font-extrabold uppercase leading-[0.82] tracking-[-0.04em]" aria-label={profile.name}>
         <span className="split-line hero-line-1 text-[clamp(72px,min(21vw,40svh),360px)]">
           <SplitChars text={profile.first} />
-        </span>
-        <span className="split-line hero-line-2 -mt-[0.04em] text-right text-[clamp(44px,13.2vw,270px)] sm:text-[clamp(64px,min(15.5vw,30svh),270px)]">
+        </span>{' '}
+        <span className="split-line hero-line-2 -mt-[0.04em] text-right text-[clamp(40px,13.2vw,270px)] sm:text-[clamp(64px,min(12.4vw,30svh),270px)]">
           <span className="font-serif text-[0.5em] font-normal normal-case italic tracking-normal text-ink-dim align-top mr-[0.2em] hidden sm:inline-block translate-y-[0.35em]">
-            <SplitChars text="&" />
+            {/* drawn in CSS so the heading's text stays "Elpi Manafi" */}
+            <span className="split-char before:content-['&']" />
           </span>
           <SplitChars text={profile.last} charClass="iridescent" />
         </span>

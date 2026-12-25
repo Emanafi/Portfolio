@@ -85,7 +85,7 @@ export const Contact = ({ onCopy, scrollTo }) => {
           ))}
         </div>
         <div className="cta-foot mt-10 flex flex-col gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} {profile.name} · {profile.location}</span>
+          <span suppressHydrationWarning>© {new Date().getFullYear()} {profile.name} · {profile.location}</span>
           <span className="hidden md:inline">React · Three.js · GSAP · an unreasonable number of particles</span>
           <button onClick={() => scrollTo('top')} className="self-start text-ink-dim hover:text-acid sm:self-auto">Back to top ↑</button>
         </div>

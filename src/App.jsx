@@ -150,7 +150,6 @@ export default function App() {
 
   return (
     <>
-      <Preloader onDone={onLoaded} />
       <ParticleField />
       <div className="scanlines" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
@@ -169,6 +168,8 @@ export default function App() {
         <AgentTerminal />
         <Contact onCopy={actions.copyEmail} scrollTo={scrollTo} />
       </main>
+
+      <Preloader onDone={onLoaded} />
 
       <AnimatePresence>
         {toast && (

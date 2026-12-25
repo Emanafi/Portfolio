@@ -52,7 +52,7 @@ const Card = ({ p, i }) => {
                 <span className="font-mono text-[11px] uppercase tracking-widest text-ink-dim">{p.metric.label}</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {p.stack.map((s) => <span key={s} className="chip !text-[10px]">{s}</span>)}
+                {p.stack.map((s) => <span key={s} className="chip !text-[10px]">{s + ' '}</span>)}
               </div>
               <div className="mt-5 flex flex-wrap gap-3">
                 {p.links.length ? p.links.map((l) => (

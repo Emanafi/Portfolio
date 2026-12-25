@@ -29,6 +29,10 @@ npm run preview
 
 All copy lives in **`src/data/content.js`**: profile, manifesto, stats, experience, projects, skills, marquee words and the agent's knowledge base. The resume download is `public/Elpi_Resume.pdf`.
 
+## Search engines and LLMs
+
+`npm run build` renders the page to static HTML (most AI crawlers don't run JavaScript) and generates the title, meta tags, JSON-LD, `robots.txt`, `sitemap.xml` and `llms.txt` from `content.js`. The code is in `src/lib/seo.js` and the `prerender` plugin in `vite.config.js`. Anything a component renders on first paint must work without `window`. The share image is `public/og.png`.
+
 ## Layout
 
 ```

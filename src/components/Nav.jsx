@@ -23,13 +23,13 @@ const useClock = (tz) => {
   return now?.toLocaleTimeString('en-US', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
 };
 
-export const Nav = ({ active, progress, onPalette, scrollTo }) => {
+export const Nav = ({ active, railRef, onPalette, scrollTo }) => {
   const time = useClock(profile.timezone);
   const idx = Math.max(0, SECTIONS.findIndex((s) => s.id === active));
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-[var(--gutter)] py-5 mix-blend-difference">
+      <header className="site-nav fixed inset-x-0 top-0 z-50 flex items-center justify-between px-[var(--gutter)] py-5 mix-blend-difference">
         <button onClick={() => scrollTo('top')} className="group flex items-center gap-3" aria-label="Back to top" data-cursor="hover">
           <span className="font-display text-xl font-extrabold tracking-tight text-[#edece6]">
             EM<span className="inline-block transition-transform duration-500 group-hover:rotate-[360deg] text-acid">*</span>
@@ -68,7 +68,7 @@ export const Nav = ({ active, progress, onPalette, scrollTo }) => {
 
       {/* vertical progress rail */}
       <div className="fixed right-3 top-1/2 z-50 hidden h-[40vh] w-px -translate-y-1/2 bg-white/10 md:block" aria-hidden="true">
-        <div className="absolute left-0 top-0 w-px bg-acid" style={{ height: `${progress * 100}%` }} />
+        <div ref={railRef} className="absolute left-0 top-0 h-0 w-px bg-acid" />
         {SECTIONS.map((s, i) => (
           <button
             key={s.id}

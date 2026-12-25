@@ -37,7 +37,7 @@
 
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-stopped, html.scroll-locked { overflow: hidden; }
 
 html { background: var(--bg); overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
@@ -45,7 +45,9 @@ body {
   color: var(--ink);
   font-family: 'Inter Tight Variable', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* Never `hidden` here: html already sets overflow, so a hidden body becomes its own scroll
+     container nested in the page, and swipes that land on it go nowhere. */
+  overflow-x: clip;
   cursor: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -73,6 +75,11 @@ main p, main li, main h2, main h3 { text-shadow: 0 0 2px rgb(5 5 7 / 0.9), 0 0 2
 @keyframes grain {
   0% { transform: translate(0, 0); } 20% { transform: translate(-5%, 3%); } 40% { transform: translate(4%, -6%); }
   60% { transform: translate(-3%, 5%); } 80% { transform: translate(6%, 2%); } 100% { transform: translate(0, 0); }
+}
+
+.particle-field {
+  -webkit-mask-image: radial-gradient(ellipse 120% 100% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 120% 100% at 50% 50%, #000 55%, transparent 100%);
 }
 
 /* Faint scanlines over the canvas */
@@ -121,9 +128,7 @@ main p, main li, main h2, main h3 { text-shadow: 0 0 2px rgb(5 5 7 / 0.9), 0 0 2
 .split-char { display: inline-block; will-change: transform; }
 
 /* Marquee */
-.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-.marquee-track.reverse { animation-direction: reverse; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; }
 
 /* Holographic project card shine */
 .holo {
@@ -149,6 +154,27 @@ main p, main li, main h2, main h3 { text-shadow: 0 0 2px rgb(5 5 7 / 0.9), 0 0 2
 ::-webkit-scrollbar-thumb { background: #26262e; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--acid); }
 
+/* Phones and tablets: drop the effects that force the compositor to re-blend the whole screen
+   every frame. They cause dropped frames and make iOS skip painting text while scrolling. */
+@media (hover: none), (pointer: coarse) {
+  .grain::before { inset: -8%; } /* at -100% this layer alone is ~100MB on a 3x screen */
+  .scanlines { mix-blend-mode: normal; }
+  .particle-field { -webkit-mask-image: none; mask-image: none; }
+  .split-char { will-change: auto; }
+  .glass {
+    background: linear-gradient(180deg, rgba(16,16,22,0.94), rgba(9,9,13,0.94));
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .marquee { background: rgb(5 5 7 / 0.85); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .site-nav {
+    mix-blend-mode: normal;
+    background: linear-gradient(to bottom, rgb(5 5 7 / 0.96) 60%, rgb(5 5 7 / 0));
+  }
+  .card { perspective: none; }
+  .card .card-inner { transform-style: flat; }
+  .card .holo { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .grain::before, .marquee-track, .iridescent { animation: none !important; }
+  .grain::before, .iridescent { animation: none !important; }
 }

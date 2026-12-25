@@ -14,5 +14,6 @@ export const SHAPES = { sphere: 0, galaxy: 1, helix: 2, wave: 3, knot: 4 };
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Keep in sync with the touch media query in styles/index.css.
 export const isTouch = () =>
-  typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches;
+  typeof window !== 'undefined' && window.matchMedia('(hover: none), (pointer: coarse)').matches;

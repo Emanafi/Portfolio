@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Copy, Download, Github, Linkedin, Sparkles, Zap, Bot, CornerDownLeft, Hash } from 'lucide-react';
 import { profile } from '../data/content';
 import { SECTIONS } from './Nav';
+import { isTouch } from '../lib/field';
 
 export const CommandPalette = ({ open, setOpen, scrollTo, actions }) => {
   const [q, setQ] = useState('');
@@ -40,7 +41,7 @@ export const CommandPalette = ({ open, setOpen, scrollTo, actions }) => {
     if (!open) return;
     setQ(''); setSel(0);
     // On touch screens this is a menu: don't pop the keyboard over it.
-    if (!window.matchMedia('(hover: none)').matches) setTimeout(() => input.current?.focus(), 30);
+    if (!isTouch()) setTimeout(() => input.current?.focus(), 30);
   }, [open]);
   useEffect(() => setSel(0), [q]);
 
@@ -56,7 +57,7 @@ export const CommandPalette = ({ open, setOpen, scrollTo, actions }) => {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[150] flex items-start justify-center bg-black/60 px-4 pt-[10svh] backdrop-blur-sm sm:pt-[14vh]"
+          className="fixed inset-0 z-[150] flex touch-none items-start justify-center bg-black/60 px-4 pt-[10svh] backdrop-blur-sm sm:pt-[14vh]"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           onClick={() => setOpen(false)}
           data-lenis-prevent
@@ -82,7 +83,7 @@ export const CommandPalette = ({ open, setOpen, scrollTo, actions }) => {
               <kbd className="chip !py-0.5 [@media(hover:none)]:hidden">esc</kbd>
               <button onClick={() => setOpen(false)} className="chip hidden !py-0.5 [@media(hover:none)]:inline-flex">close</button>
             </div>
-            <ul className="max-h-[60svh] overflow-y-auto p-2 no-scrollbar sm:max-h-[50vh]">
+            <ul className="max-h-[60svh] touch-pan-y overflow-y-auto overscroll-contain p-2 no-scrollbar sm:max-h-[50vh]">
               {list.length === 0 && <li className="px-4 py-6 text-center font-mono text-xs text-ink-dim">No matches. Try “agent”.</li>}
               {list.map((c, i) => {
                 const Icon = c.icon;

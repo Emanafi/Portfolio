@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { experience } from '../data/content';
+import { revealOnTouch } from '../lib/effects';
+import { isTouch } from '../lib/field';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -74,12 +76,14 @@ export const Experience = () => {
       });
     });
     mm.add('(max-width: 1023px)', () => {
+      if (isTouch()) return revealOnTouch(root.current.querySelectorAll('.xp-hl'));
       gsap.utils.toArray('.xp-panel').forEach((p) => {
         gsap.from(p.querySelectorAll('.xp-hl'), {
           y: 30, opacity: 0, stagger: 0.06, duration: 0.8, ease: 'power3.out',
           scrollTrigger: { trigger: p, start: 'top 70%' },
         });
       });
+      return undefined;
     });
     return () => mm.revert();
   }, []);

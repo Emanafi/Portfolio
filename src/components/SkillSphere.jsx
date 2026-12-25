@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { skills } from '../data/content';
+import { revealOnTouch } from '../lib/effects';
+import { isTouch } from '../lib/field';
 
 /** Drag-to-spin sphere of skill tags, rendered as DOM so it stays crisp and selectable. */
 export const SkillSphere = () => {
@@ -20,7 +22,8 @@ export const SkillSphere = () => {
       const r = Math.sqrt(1 - y * y);
       return [Math.cos(golden * i) * r, y, Math.sin(golden * i) * r];
     });
-    let rx = 0.3, ry = 0, vx = 0.0015, vy = 0.004, drag = false, lx = 0, ly = 0, raf;
+    let rx = 0.3, ry = 0, vx = 0.0015, vy = 0.004, drag = false, lx = 0, ly = 0, raf = 0;
+    const touch = isTouch();
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const down = (e) => { drag = true; lx = e.clientX; ly = e.clientY; stage.current.setPointerCapture(e.pointerId); };
@@ -56,11 +59,17 @@ export const SkillSphere = () => {
         tEl.style.transform = `translate3d(${x1 * R}px, ${y2 * R}px, 0) translate(-50%, -50%) scale(${0.55 + depth * grow})`;
         tEl.style.opacity = dim ? 0.08 : 0.18 + depth * 0.82;
         tEl.style.zIndex = Math.round(depth * 100);
-        tEl.style.filter = depth < 0.35 ? `blur(${(0.35 - depth) * 5}px)` : 'none';
+        if (!touch) tEl.style.filter = depth < 0.35 ? `blur(${(0.35 - depth) * 5}px)` : 'none';
       });
     };
-    loop();
+    // only spin while on screen
+    const io = new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf);
+      if (e.isIntersecting) loop();
+    });
+    io.observe(el);
     return () => {
+      io.disconnect();
       cancelAnimationFrame(raf);
       el.removeEventListener('pointerdown', down);
       el.removeEventListener('pointermove', move);
@@ -70,6 +79,7 @@ export const SkillSphere = () => {
   }, [items]);
 
   useEffect(() => {
+    if (isTouch()) return revealOnTouch(stage.current, { scale: 0.75 });
     const ctx = gsap.context(() => {
       gsap.from(stage.current, {
         scale: 0.6, opacity: 0, duration: 1.6, ease: 'expo.out',

@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { profile } from '../data/content';
 import { Scramble, SplitChars } from '../lib/effects';
+import { isTouch } from '../lib/field';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,13 +24,22 @@ export const Hero = ({ started }) => {
     if (!started) return undefined;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-      tl.from('.hero-line-1 .split-char', { yPercent: 120, rotate: 12, duration: 1.4, stagger: 0.06 }, 0.15)
-        .from('.hero-line-2 .split-char', { yPercent: 120, rotate: -12, duration: 1.4, stagger: 0.05 }, 0.3)
+      tl.from('.hero-line-1 .split-char', { yPercent: 120, rotate: 12, duration: 1.4, stagger: 0.06, clearProps: 'transform' }, 0.15)
+        .from('.hero-line-2 .split-char', { yPercent: 120, rotate: -12, duration: 1.4, stagger: 0.05, clearProps: 'transform' }, 0.3)
         .from('.hero-fade', { y: 24, opacity: 0, duration: 1.2, stagger: 0.08 }, 0.7)
         .from('.hero-rule', { scaleX: 0, duration: 1.6, ease: 'expo.inOut' }, 0.4);
 
       // scroll: letters drift apart and dissolve into the field
       const st = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true };
+      if (isTouch()) {
+        // same drift and dissolve, minus blur and letter-spacing (they repaint on every scroll
+        // frame). The fade is back-loaded so the copy stays readable while it is on screen.
+        const soft = { ...st, scrub: 0.4 };
+        gsap.to('.hero-line-1', { xPercent: -18, scrollTrigger: soft });
+        gsap.to('.hero-line-2', { xPercent: 14, scrollTrigger: soft });
+        gsap.to('.hero-line-1, .hero-line-2, .hero-bottom', { opacity: 0, ease: 'power3.in', scrollTrigger: soft });
+        return;
+      }
       gsap.to('.hero-line-1', { xPercent: -18, letterSpacing: '0.08em', filter: 'blur(6px)', opacity: 0, scrollTrigger: st });
       gsap.to('.hero-line-2', { xPercent: 14, letterSpacing: '0.08em', filter: 'blur(6px)', opacity: 0, scrollTrigger: st });
       gsap.to('.hero-bottom', { yPercent: -60, opacity: 0, scrollTrigger: { ...st, end: '60% top' } });
@@ -65,7 +75,7 @@ export const Hero = ({ started }) => {
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-acid shadow-[0_0_12px_var(--acid)]" />
               <span className="min-h-[1.2em]"><RoleCycler start={started} /></span>
             </div>
-            <p className="max-w-md text-[15px] leading-relaxed text-ink-dim">{profile.summary}</p>
+            <p className="max-w-md text-[15px] leading-relaxed text-ink md:text-ink-dim">{profile.summary}</p>
           </div>
 
           <div className="hero-fade md:col-span-4 md:col-start-7">

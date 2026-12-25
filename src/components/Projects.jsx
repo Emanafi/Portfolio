@@ -4,6 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Lock } from 'lucide-react';
 import { projects } from '../data/content';
 import { ProjectVisual } from './ProjectVisual';
+import { onEnter } from '../lib/effects';
+import { isTouch } from '../lib/field';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,6 +13,7 @@ const Card = ({ p, i }) => {
   const ref = useRef(null);
 
   const onMove = (e) => {
+    if (e.pointerType !== 'mouse') return; // a swipe is not a hover: don't tilt the card under the finger
     const el = ref.current;
     const r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width;
@@ -21,7 +24,7 @@ const Card = ({ p, i }) => {
     el.style.setProperty('--by', `${y * 100}%`);
     gsap.to(el.querySelector('.card-inner'), { rotateY: (x - 0.5) * 6, rotateX: (0.5 - y) * 6, duration: 0.6, ease: 'power3' });
   };
-  const onLeave = () => gsap.to(ref.current.querySelector('.card-inner'), { rotateY: 0, rotateX: 0, duration: 0.8, ease: 'elastic.out(1,0.5)' });
+  const onLeave = (e) => e.pointerType === 'mouse' && gsap.to(ref.current.querySelector('.card-inner'), { rotateY: 0, rotateX: 0, duration: 0.8, ease: 'elastic.out(1,0.5)' });
 
   return (
     <div className="proj-wrap relative flex items-start justify-center lg:sticky lg:top-[9vh] lg:h-[82vh] lg:min-h-[560px]" style={{ zIndex: i + 1 }}>
@@ -103,13 +106,15 @@ export const Projects = () => {
         });
       });
     }, root);
+    let stopReveal;
     const ctx = gsap.context(() => {
-      gsap.from('.work-title .split-char', {
-        yPercent: 110, stagger: 0.03, duration: 1.1, ease: 'expo.out',
-        scrollTrigger: { trigger: '.work-title', start: 'top 80%' },
+      const title = gsap.from('.work-title .split-char', {
+        yPercent: 110, stagger: 0.03, duration: 1.1, ease: 'expo.out', clearProps: 'transform',
+        ...(isTouch() ? { paused: true } : { scrollTrigger: { trigger: '.work-title', start: 'top 80%' } }),
       });
+      if (isTouch()) stopReveal = onEnter('.work-title', () => title.play());
     }, root);
-    return () => { ctx.revert(); mm.revert(); };
+    return () => { stopReveal?.(); ctx.revert(); mm.revert(); };
   }, []);
 
   const title = 'Selected work';

@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Play, RotateCcw } from 'lucide-react';
 import { enrich, SAMPLES } from '../lib/enrich';
+import { revealOnTouch } from '../lib/effects';
+import { isTouch } from '../lib/field';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -45,6 +47,7 @@ export const PipelineLab = () => {
   const runId = useRef(0);
 
   useEffect(() => {
+    if (isTouch()) return revealOnTouch(root.current.querySelectorAll('.lab-in'));
     const ctx = gsap.context(() => {
       gsap.from('.lab-in', {
         y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1,
@@ -53,6 +56,9 @@ export const PipelineLab = () => {
     }, root);
     return () => ctx.revert();
   }, []);
+
+  // On phones the output grows with its content, which moves every trigger below it.
+  useEffect(() => { ScrollTrigger.refresh(true); }, [ms]);
 
   const run = useCallback(async () => {
     if (!text.trim()) return;
@@ -136,7 +142,7 @@ export const PipelineLab = () => {
               onChange={(e) => { setText(e.target.value); }}
               rows={3}
               maxLength={280}
-              className="mt-2 w-full resize-none rounded-xl border border-line bg-black/40 p-3 font-mono text-base leading-relaxed text-ink sm:p-4 sm:text-[13px] focus:border-acid/50 focus:outline-none"
+              className="mt-2 min-h-[10.5rem] w-full resize-none max-sm:[field-sizing:content] sm:min-h-0 rounded-xl border border-line bg-black/40 p-3 font-mono text-base leading-relaxed text-ink sm:p-4 sm:text-[13px] focus:border-acid/50 focus:outline-none"
             />
             <div className="mt-3 flex items-center gap-3">
               <button
@@ -188,7 +194,7 @@ export const PipelineLab = () => {
               </div>
             )}
 
-            <div data-lenis-prevent className="mt-6 h-[300px] overflow-y-auto no-scrollbar rounded-xl border border-line bg-black/50 p-3 font-mono text-[11px] leading-relaxed sm:p-4 sm:text-[12px]">
+            <div data-lenis-prevent className="mt-6 min-h-[300px] no-scrollbar sm:h-[300px] sm:overflow-y-auto rounded-xl border border-line bg-black/50 p-3 font-mono text-[11px] leading-relaxed sm:p-4 sm:text-[12px]">
               {out ? <JsonView text={out} /> : (
                 <span className="text-ink-faint">{busy ? 'awaiting structured output…' : '// the standardized record shows up here'}</span>
               )}

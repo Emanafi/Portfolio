@@ -33,7 +33,7 @@ export default function App() {
   const [toast, setToast] = useState('');
   const lenis = useRef(null);
   const rail = useRef(null); // nav progress bar, written directly so scrolling never re-renders the page
-  const god = useRef(null);
+  const prism = useRef(null);
 
   const say = useCallback((msg) => {
     setToast(msg);
@@ -114,22 +114,22 @@ export default function App() {
       say('💥 field detonated. It’ll pull itself back together.');
       setTimeout(() => { field.chaos = 0; }, 2200);
     },
-    godMode: () => {
+    prismMode: () => {
       const root = document.documentElement;
-      if (god.current) {
-        clearInterval(god.current); god.current = null;
+      if (prism.current) {
+        clearInterval(prism.current); prism.current = null;
         field.hue = 0; root.style.removeProperty('--acid'); root.style.removeProperty('--acid-rgb');
-        say('God mode off.');
+        say('Prism mode off.');
         return;
       }
       let k = 0;
-      god.current = setInterval(() => {
+      prism.current = setInterval(() => {
         k++;
         field.hue = k * 0.6;
         root.style.setProperty('--acid-rgb', ACIDS[k % ACIDS.length]);
         root.style.setProperty('--acid', `rgb(${ACIDS[k % ACIDS.length]})`);
       }, 600);
-      say('God mode on. Everything is a gradient now.');
+      say('Prism mode on. Everything is a gradient now.');
     },
   }), [say]);
 
@@ -142,8 +142,8 @@ export default function App() {
       if (pos === KONAMI.length) {
         pos = 0;
         actions.explode();
-        if (!god.current) actions.godMode();
-        say('↑↑↓↓←→←→BA: cheat code accepted. God mode on.');
+        if (!prism.current) actions.prismMode();
+        say('↑↑↓↓←→←→BA: cheat code accepted. Prism mode on.');
       }
     };
     window.addEventListener('keydown', onKey);

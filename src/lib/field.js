@@ -4,7 +4,7 @@ export const field = {
   target: 0, // which shape the particles morph toward (0..4)
   chaos: 0, // konami / easter-egg explosion amount
   pulseAt: -100, // time of the last click shockwave
-  hue: 0, // global hue offset in radians (god mode)
+  hue: 0, // global hue offset in radians (prism mode)
   ready: false,
   time: 0, // render-loop clock, so DOM code can trigger a pulse 'now'
 };

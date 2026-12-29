@@ -19,7 +19,7 @@ export const CommandPalette = ({ open, setOpen, scrollTo, actions }) => {
       { id: 'gh', group: 'Links', label: 'Open GitHub', icon: Github, run: () => window.open(profile.github, '_blank', 'noopener') },
       { id: 'li', group: 'Links', label: 'Open LinkedIn', icon: Linkedin, run: () => window.open(profile.linkedin, '_blank', 'noopener') },
       { id: 'boom', group: 'Fun', label: 'Detonate the particle field', icon: Zap, run: actions.explode },
-      { id: 'god', group: 'Fun', label: 'Toggle god mode', icon: Sparkles, run: actions.godMode },
+      { id: 'prism', group: 'Fun', label: 'Toggle prism mode', icon: Sparkles, run: actions.prismMode },
     ],
     [scrollTo, actions],
   );
